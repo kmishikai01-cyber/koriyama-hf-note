@@ -29,21 +29,19 @@
     line-height: 1.5;
     padding-bottom: 40px;
   }
-  /* プレビュー画面（JavaScript無効）検知用 */
-  #js-disabled-warning {
-    background: #b71c1c;
-    color: #fff;
-    padding: 16px;
-    font-weight: bold;
-    line-height: 1.6;
-  }
-  body.js-ready #js-disabled-warning { display: none; }
-
-  /* 保存状態ステータスバー */
   .status-bar {
     max-width: 960px;
     margin: 10px auto 0;
     padding: 0 12px;
+  }
+  .status-init {
+    background: #eceff1;
+    border: 1px solid #90a4ae;
+    color: #37474f;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
   }
   .status-ok {
     background: #e8f5e9;
@@ -66,7 +64,6 @@
     border-radius: 8px;
     font-weight: bold;
   }
-
   header {
     background: var(--primary);
     color: #fff;
@@ -225,7 +222,6 @@
     border-radius: 6px;
     cursor: pointer;
   }
-
   .history-list {
     width: 100%;
     border-collapse: collapse;
@@ -303,11 +299,6 @@
 </head>
 <body>
 
-<div id="js-disabled-warning">
-  ⚠ プレビュー画面（LINEやiPhoneの「ファイル」アプリ等）で開かれているため、ボタン操作や記録ができません。<br>
-  パソコンのブラウザ（Google Chrome / Microsoft Edge）で開くか、Webサーバー（https://〜）に置いたURLをスマホのSafari / Chromeで開いてください。
-</div>
-
 <header>
   <div class="header-inner">
     <h1>こおりやま心不全セルフチェックノート</h1>
@@ -320,7 +311,11 @@
   </div>
 </header>
 
-<div class="status-bar" id="status-container"></div>
+<div class="status-bar" id="status-container">
+  <div class="status-init">
+    プログラムを読み込み中です…（この表示のまま変わらない場合は、ファイル名が index.html になっているか、ブラウザで JavaScript が有効か確認してください）
+  </div>
+</div>
 
 <nav class="tabs">
   <button type="button" id="tabbtn-input" class="active" onclick="switchTab('input')">1. 今日の記録</button>
@@ -330,7 +325,6 @@
 </nav>
 
 <main>
-  <!-- タブ1: 記録入力 -->
   <section id="tab-input" class="tab-panel active">
     <div class="card">
       <div class="legend-bar">
@@ -435,7 +429,6 @@
     </div>
   </section>
 
-  <!-- タブ2: 週間シート -->
   <section id="tab-sheet" class="tab-panel">
     <div class="card">
       <div class="print-only-header">
@@ -462,7 +455,6 @@
     </div>
   </section>
 
-  <!-- タブ3: 推移グラフ -->
   <section id="tab-chart" class="tab-panel">
     <div class="card">
       <div style="margin-bottom:12px;">
@@ -483,7 +475,6 @@
     </div>
   </section>
 
-  <!-- タブ4: 手帳ガイド・保存 -->
   <section id="tab-guide" class="tab-panel">
     <div class="card">
       <h2 style="margin-top:0; font-size:1.15rem;">データのファイル保存・バックアップ</h2>
@@ -527,12 +518,9 @@
   【免責事項】本ツールは「こおりやま心不全セルフチェックシート（一般社団法人 郡山医師会）」に基づく日々の自己記録を補助する電子ノートであり、疾病の診断・治療・予防や医学的判定を行うプログラム医療機器ではありません。アプリによる自動判定や警告は行いませんので、体調に変化がある場合は冊子の目安および主治医の指示に従い医療機関へご相談ください。
 </div>
 
-<!-- ファイル埋め込み保存用データ領域 -->
 <script id="embedded-records" type="application/json">{}</script>
 
 <script>
-  document.body.className = 'js-ready';
-
   var STORAGE_KEY = 'koriyama_hf_records_v2';
   var storageAvailable = false;
   var recordsStore = {};
@@ -554,20 +542,17 @@
 
   function esc(str) {
     return String(str || '').replace(/[&<>"']/g, function(s) {
-      return {'&':'&','<':'<','>':'>','"':'"',"'":'''}[s];
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s];
     });
   }
 
-  // 全角数字・全角ピリオド等を半角数値に自動変換
   function normalizeNum(val) {
     if (val === null || val === undefined) return '';
     var s = String(val).replace(/[０-９]/g, function(ch) {
       return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
     }).replace(/[．。，、,]/g, '.').replace(/[^0-9.]/g, '');
     var parts = s.split('.');
-    if (parts.length > 2) {
-      s = parts[0] + '.' + parts.slice(1).join('');
-    }
+    if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
     return s;
   }
 
@@ -580,9 +565,7 @@
     var embedded = {};
     try {
       var embEl = document.getElementById('embedded-records');
-      if (embEl && embEl.textContent) {
-        embedded = JSON.parse(embEl.textContent);
-      }
+      if (embEl && embEl.textContent) embedded = JSON.parse(embEl.textContent);
     } catch (e) { embedded = {}; }
 
     try {
@@ -613,11 +596,7 @@
 
   function persistRecords(msg) {
     if (storageAvailable) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsStore));
-      } catch (e) {
-        storageAvailable = false;
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsStore)); } catch (e) { storageAvailable = false; }
     }
     renderStatusBar(msg);
     renderRecentList();
@@ -630,10 +609,7 @@
       var info = msg ? ('✓ ' + esc(msg)) : '● 自動保存が有効です（この端末のブラウザに記録されます）';
       box.innerHTML = '<div class="status-ok"><span>' + info + '</span><span>保存済み日数：<strong>' + count + '日分</strong></span></div>';
     } else {
-      box.innerHTML = '<div class="status-warn">' +
-        '⚠ 現在の開き方（スマホでのファイル直接表示やシークレットモード等）ではブラウザへの自動保存が制限されています（現在の一時記録：' + count + '日分）。<br>' +
-        'PCのChrome / Edgeで開くか、Web上（https://〜）に置いて開いてください。今入力した内容は下の「💾 記録ごとHTMLファイルに保存」ボタンでファイルとして保存できます。' +
-        '</div>';
+      box.innerHTML = '<div class="status-warn">⚠ この開き方ではブラウザ自動保存が制限されています（一時記録：' + count + '日分）。下の「💾 記録ごとHTMLファイルに保存」から保存してください。</div>';
     }
   }
 
@@ -648,11 +624,9 @@
     var panels = document.querySelectorAll('.tab-panel');
     for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
     document.getElementById('tab-' + name).classList.add('active');
-
     var btns = document.querySelectorAll('nav.tabs button');
     for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
     document.getElementById('tabbtn-' + name).classList.add('active');
-
     if (name === 'sheet') renderWeekSheet();
     if (name === 'chart') renderCharts();
   }
@@ -767,9 +741,7 @@
   function deleteOneDate(dateStr) {
     if (confirm(dateStr + ' の記録を削除しますか？')) {
       delete recordsStore[dateStr];
-      if (document.getElementById('rec-date').value === dateStr) {
-        loadDateRecord(dateStr);
-      }
+      if (document.getElementById('rec-date').value === dateStr) loadDateRecord(dateStr);
       persistRecords(dateStr + ' の記録を削除しました');
     }
   }
@@ -778,7 +750,7 @@
     var keys = Object.keys(recordsStore).sort().reverse();
     var box = document.getElementById('recent-records-box');
     if (keys.length === 0) {
-      box.innerHTML = '<p style="color:#666; font-size:0.9rem; margin:10px 0 0;">まだ保存された記録はありません。上の項目を入力するとここに一覧表示されます。</p>';
+      box.innerHTML = '<p style="color:#666; font-size:0.9rem; margin:10px 0 0;">まだ保存された記録はありません。</p>';
       return;
     }
     var html = '<table class="history-list"><thead><tr><th>日付</th><th>薬</th><th>体重</th><th>朝血圧</th><th>脈拍(朝/夕)</th><th>症状チェック</th><th>操作</th></tr></thead><tbody>';
@@ -808,15 +780,8 @@
     box.innerHTML = html;
   }
 
-  function shiftWeek(days) {
-    weekEndDate = addDays(weekEndDate, days);
-    renderWeekSheet();
-  }
-
-  function resetWeekToday() {
-    weekEndDate = formatDate(new Date());
-    renderWeekSheet();
-  }
+  function shiftWeek(days) { weekEndDate = addDays(weekEndDate, days); renderWeekSheet(); }
+  function resetWeekToday() { weekEndDate = formatDate(new Date()); renderWeekSheet(); }
 
   function renderWeekSheet() {
     if (!weekEndDate) weekEndDate = document.getElementById('rec-date').value || formatDate(new Date());
@@ -833,10 +798,7 @@
     html += '<tr class="bg-green"><th class="row-head">おくすり<br>のんだ</th>';
     for (j = 0; j < dates.length; j++) {
       var r = recordsStore[dates[j]] || {};
-      html += '<td style="font-size:0.82rem;">' +
-        (r.medM ? '●朝' : '・朝') + '<br>' +
-        (r.medN ? '●昼' : '・昼') + '<br>' +
-        (r.medE ? '●夕' : '・夕') + '</td>';
+      html += '<td style="font-size:0.82rem;">' + (r.medM ? '●朝' : '・朝') + '<br>' + (r.medN ? '●昼' : '・昼') + '<br>' + (r.medE ? '●夕' : '・夕') + '</td>';
     }
     html += '</tr>';
 
@@ -900,7 +862,6 @@
       html += '<td style="font-size:0.8rem; word-break:break-all;">' + esc(rm.memo) + '</td>';
     }
     html += '</tr></tbody></table>';
-
     document.getElementById('sheet-container').innerHTML = html;
   }
 
@@ -948,9 +909,7 @@
         svg += '<polyline fill="none" stroke="' + ser.color + '" stroke-width="2.5" ' + (ser.dashed ? 'stroke-dasharray="5,4"' : '') + ' points="' + pts.join(' ') + '" />';
       }
       for (i = 0; i < ser.values.length; i++) {
-        if (ser.values[i] !== null) {
-          svg += '<circle cx="' + xPos(i) + '" cy="' + yPos(ser.values[i]) + '" r="4" fill="' + ser.color + '" />';
-        }
+        if (ser.values[i] !== null) svg += '<circle cx="' + xPos(i) + '" cy="' + yPos(ser.values[i]) + '" r="4" fill="' + ser.color + '" />';
       }
     }
     svg += '</svg>';
@@ -966,9 +925,7 @@
       if (!r || r[key] === undefined || r[key] === '' || isNaN(Number(r[key]))) return null;
       return Number(r[key]);
     }
-    renderSimpleSVG('chart-weight', dates, [
-      { color: '#2e7d32', dashed: false, values: dates.map(function(d){ return numOrNull(d, 'weight'); }) }
-    ]);
+    renderSimpleSVG('chart-weight', dates, [{ color: '#2e7d32', dashed: false, values: dates.map(function(d){ return numOrNull(d, 'weight'); }) }]);
     renderSimpleSVG('chart-bp', dates, [
       { color: '#1565c0', dashed: false, values: dates.map(function(d){ return numOrNull(d, 'bpMSys'); }) },
       { color: '#1565c0', dashed: true,  values: dates.map(function(d){ return numOrNull(d, 'bpMDia'); }) }
@@ -979,14 +936,11 @@
     ]);
   }
 
-  // 記録データを埋め込んだ単一HTMLファイルとして丸ごと保存
   function downloadSelfContainedHTML() {
     var embEl = document.getElementById('embedded-records');
     var safeJson = JSON.stringify(recordsStore).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
     embEl.textContent = safeJson;
-    document.body.className = '';
     var fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    document.body.className = 'js-ready';
     var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -1037,9 +991,7 @@
           persistRecords('バックアップを読み込みました');
           loadDateRecord(document.getElementById('rec-date').value);
         }
-      } catch (err) {
-        alert('ファイルの形式が正しくありません。');
-      }
+      } catch (err) { alert('ファイルの形式が正しくありません。'); }
     };
     reader.readAsText(file);
     event.target.value = '';
@@ -1054,13 +1006,17 @@
     }
   }
 
-  // 起動時処理
-  initStorage();
-  var todayStr = formatDate(new Date());
-  weekEndDate = todayStr;
-  document.getElementById('rec-date').value = todayStr;
-  loadDateRecord(todayStr);
-  renderRecentList();
+  try {
+    initStorage();
+    var todayStr = formatDate(new Date());
+    weekEndDate = todayStr;
+    document.getElementById('rec-date').value = todayStr;
+    loadDateRecord(todayStr);
+    renderRecentList();
+  } catch (err) {
+    document.getElementById('status-container').innerHTML =
+      '<div class="status-warn">エラーが発生しました：' + esc(err && err.message ? err.message : String(err)) + '</div>';
+  }
 </script>
 </body>
 </html>
