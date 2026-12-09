@@ -178,32 +178,39 @@
   input[type="date"], input.num-input, input.bp-input, input.full-input {
     font-size: 1.15rem;
     font-weight: bold;
-    padding: 10px 8px;
+    padding: 10px 6px;
     border: 2px solid #444;
     border-radius: 8px;
     background: #fff;
     min-height: 52px;
   }
-  input[type="date"] { max-width: 220px; }
-  input.num-input { width: 135px; max-width: 55%; text-align: center; }
+  input[type="date"] { width: 100%; max-width: 260px; padding: 10px 12px; margin-bottom: 8px; }
+  input.num-input { width: 125px; min-width: 0; text-align: center; }
   input.full-input { width: 100%; font-weight: normal; font-size: 1.05rem; padding: 10px 12px; }
+
+  .date-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 380px;
+  }
+  .date-nav-grid button {
+    padding: 10px 4px;
+    font-size: 0.92rem;
+  }
 
   .input-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     margin-bottom: 10px;
   }
   .unit-label { font-size: 1.05rem; font-weight: bold; white-space: nowrap; }
 
   /* スマホでずれない血圧専用の横並びグリッド */
-  .bp-group {
-    margin-bottom: 12px;
-  }
-  .bp-group:last-of-type {
-    margin-bottom: 4px;
-  }
+  .bp-group { margin-bottom: 12px; }
+  .bp-group:last-of-type { margin-bottom: 4px; }
   .bp-time-label {
     font-weight: bold;
     font-size: 1.02rem;
@@ -212,10 +219,10 @@
   }
   .bp-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
     align-items: center;
-    gap: 6px;
-    max-width: 380px;
+    gap: 4px;
+    max-width: 360px;
   }
   input.bp-input {
     width: 100%;
@@ -226,7 +233,6 @@
     font-size: 1.2rem;
     font-weight: bold;
     text-align: center;
-    padding: 0 2px;
   }
 
   .check-group { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -234,9 +240,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 100px;
+    min-width: 96px;
     min-height: 56px;
-    padding: 10px 16px;
+    padding: 10px 14px;
     border: 3px solid #444;
     border-radius: 10px;
     background: #fff;
@@ -386,8 +392,7 @@
 <noscript>
   <div class="status-bar">
     <div class="status-warn">
-      【原因特定】お使いのブラウザで「JavaScript（プログラム動作）」がブロック（無効）に設定されています。<br>
-      Chromeのアドレスバー（URL欄）左端のアイコン →「サイトの設定」→「JavaScript」を「許可」に変更して再読み込みしてください。
+      ブラウザの設定でJavaScriptが無効になっています。許可に変更して再読み込みしてください。
     </div>
   </div>
 </noscript>
@@ -402,14 +407,6 @@ window.onerror = function(msg, url, line) {
   var b = document.getElementById('status-container');
   if (b) b.innerHTML = '<div class="status-warn">プログラムエラー（' + line + '行目）：' + msg + '</div>';
 };
-setTimeout(function() {
-  if (!window.__hfLoaded) {
-    var b = document.getElementById('status-container');
-    if (b && b.innerHTML.indexOf('プログラムエラー') === -1) {
-      b.innerHTML = '<div class="status-warn">⚠ プログラムの後半が読み込まれていません。GitHubへの貼り付け時に後半が切れているか、外部スクリプト制限がかかっています。</div>';
-    }
-  }
-}, 1500);
 </script>
 
 <nav class="tabs">
@@ -429,11 +426,13 @@ setTimeout(function() {
 
       <div class="field-box">
         <label class="field-title" for="rec-date">記録する日付（入力すると自動で保存されます）</label>
-        <div class="input-row">
-          <button type="button" class="secondary-btn" id="btn-prev-day">◀ 前の日</button>
+        <div>
           <input type="date" id="rec-date">
+        </div>
+        <div class="date-nav-grid">
+          <button type="button" class="secondary-btn" id="btn-prev-day">◀ 前の日</button>
+          <button type="button" class="secondary-btn" id="btn-today">きょう</button>
           <button type="button" class="secondary-btn" id="btn-next-day">次の日 ▶</button>
-          <button type="button" class="secondary-btn" id="btn-today">きょうに戻す</button>
         </div>
       </div>
 
@@ -636,6 +635,7 @@ setTimeout(function() {
   var storageAvailable = false;
   var recordsStore = {};
   var weekEndDate = '';
+
   function mergeObj(target, src) {
     if (!src || typeof src !== 'object') return target;
     for (var k in src) {
@@ -643,12 +643,14 @@ setTimeout(function() {
     }
     return target;
   }
+
   function formatDate(d) {
     var y = d.getFullYear();
     var m = ('0' + (d.getMonth() + 1)).slice(-2);
     var day = ('0' + d.getDate()).slice(-2);
     return y + '-' + m + '-' + day;
   }
+
   function addDays(dateStr, diff) {
     var p = String(dateStr || '').split('-');
     if (p.length !== 3) return formatDate(new Date());
@@ -656,19 +658,32 @@ setTimeout(function() {
     dt.setDate(dt.getDate() + diff);
     return formatDate(dt);
   }
+
   function esc(str) {
-    var map = {'&':'&','<':'<','>':'>','"':'"',"'":'''};
-    return String(str || '').replace(/[&<>"']/g, function(s) { return map[s]; });
+    var d = document.createElement('div');
+    d.textContent = String(str === null || str === undefined ? '' : str);
+    return d.innerHTML.split('"').join(String.fromCharCode(38) + 'quot;');
   }
+
   function normalizeNum(val) {
     if (val === null || val === undefined) return '';
-    var s = String(val).replace(/[０-９]/g, function(ch) {
-      return String.fromCharCode(ch.charCodeAt(0) - 65248);
-    }).replace(/[．。，、,]/g, '.').replace(/[^0-9.]/g, '');
-    var parts = s.split('.');
-    if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
-    return s;
+    var out = '';
+    var hasDot = false;
+    var str = String(val);
+    for (var i = 0; i < str.length; i += 1) {
+      var code = str.charCodeAt(i);
+      if (code >= 65296 && code <= 65305) {
+        out += String.fromCharCode(code - 65248);
+      } else if (code >= 48 && code <= 57) {
+        out += str.charAt(i);
+      } else if ((code === 46 || code === 65294 || code === 12290 || code === 44 || code === 65292 || code === 12289) && !hasDot) {
+        out += '.';
+        hasDot = true;
+      }
+    }
+    return out;
   }
+
   function initStorage() {
     try {
       var t = '__hf_test__';
@@ -689,6 +704,7 @@ setTimeout(function() {
     }
     renderStatusBar('');
   }
+
   function renderStatusBar(msg) {
     var count = Object.keys(recordsStore).length;
     var box = document.getElementById('status-container');
@@ -697,15 +713,17 @@ setTimeout(function() {
       var info = msg ? ('✓ ' + esc(msg)) : '● 自動保存が有効です（この端末に安全に記録されます）';
       box.innerHTML = '<div class="status-ok"><span>' + info + '</span><span>記録日数：<strong>' + count + '日分</strong></span></div>';
     } else {
-      box.innerHTML = '<div class="status-warn">⚠ ブラウザの設定（シークレットモードやCookieブロック等）により自動保存が制限されています。通常モードのChromeまたはSafariで開いてください。</div>';
+      box.innerHTML = '<div class="status-warn">ブラウザの設定（シークレットモード等）により自動保存が制限されています。通常モードのChromeまたはSafariで開いてください。</div>';
     }
   }
+
   function persistRecords(msg) {
     if (storageAvailable) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsStore)); } catch (e) { storageAvailable = false; }
     }
     renderStatusBar(msg);
   }
+
   function syncToggleStyle(checkbox) {
     var label = checkbox.parentNode;
     if (label && label.classList) {
@@ -713,6 +731,7 @@ setTimeout(function() {
       else label.classList.remove('checked');
     }
   }
+
   function updatePrevWeightHint(currentDateStr) {
     var box = document.getElementById('prev-weight-box');
     if (!box) return;
@@ -726,6 +745,7 @@ setTimeout(function() {
     }
     box.innerHTML = '';
   }
+
   function loadDateRecord(dateStr) {
     updatePrevWeightHint(dateStr);
     var rec = recordsStore[dateStr] || {};
@@ -750,6 +770,7 @@ setTimeout(function() {
     document.getElementById('pulse-e').value = rec.pulseE !== undefined ? rec.pulseE : '';
     document.getElementById('memo').value = rec.memo !== undefined ? rec.memo : '';
   }
+
   function collectFormRecord() {
     return {
       medM: document.getElementById('med-m').checked,
@@ -767,14 +788,16 @@ setTimeout(function() {
       symEdema: document.getElementById('sym-edema').checked,
       symAppetite: document.getElementById('sym-appetite').checked,
       symFatigue: document.getElementById('sym-fatigue').checked,
-      memo: String(document.getElementById('memo').value || '').replace(/^\s+|\s+$/g, '')
+      memo: String(document.getElementById('memo').value || '').trim()
     };
   }
+
   function isRecordEmpty(r) {
     return !(r.medM || r.medN || r.medE || r.weight || r.bpMSys || r.bpMDia ||
              r.bpESys || r.bpEDia || r.pulseM || r.pulseE || r.symRest ||
              r.symMove || r.symEdema || r.symAppetite || r.symFatigue || r.memo);
   }
+
   function autoSave() {
     var dateInput = document.getElementById('rec-date');
     if (!dateInput.value) dateInput.value = formatDate(new Date());
@@ -791,6 +814,7 @@ setTimeout(function() {
       persistRecords(jpDate + ' の記録を自動保存しました');
     }
   }
+
   function switchTab(name) {
     var names = ['input', 'hospital', 'guide'];
     for (var i = 0; i < names.length; i += 1) {
@@ -805,6 +829,7 @@ setTimeout(function() {
     }
     window.scrollTo(0, 0);
   }
+
   function renderWeekSheet() {
     if (!weekEndDate) weekEndDate = document.getElementById('rec-date').value || formatDate(new Date());
     var dates = [];
@@ -876,6 +901,7 @@ setTimeout(function() {
     html += '</tr></tbody></table>';
     document.getElementById('sheet-container').innerHTML = html;
   }
+
   function extractSeries(dates, key) {
     var arr = [];
     for (var i = 0; i < dates.length; i += 1) {
@@ -885,6 +911,7 @@ setTimeout(function() {
     }
     return arr;
   }
+
   function renderSimpleSVG(containerId, dates, seriesList) {
     var W = 640, H = 185, padL = 48, padR = 16, padT = 18, padB = 32;
     var vals = [];
@@ -934,6 +961,7 @@ setTimeout(function() {
     svg += '</svg>';
     document.getElementById(containerId).innerHTML = svg;
   }
+
   function renderCharts() {
     var baseDate = weekEndDate || document.getElementById('rec-date').value || formatDate(new Date());
     var dates = [];
@@ -948,6 +976,18 @@ setTimeout(function() {
       { color: '#ef6c00', dashed: true, values: extractSeries(dates, 'pulseE') }
     ]);
   }
+
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  }
+
   function exportCSV() {
     var keys = Object.keys(recordsStore).sort();
     var header = ['日付','薬朝','薬昼','薬夕','体重kg','朝血圧上','朝血圧下','夕血圧上','夕血圧下','朝脈拍','夕脈拍','安静時息切れ','労作時息切れ','むくみ','食欲ない','だるい疲れる','メモ'];
@@ -955,28 +995,26 @@ setTimeout(function() {
     for (var i = 0; i < keys.length; i += 1) {
       var d = keys[i];
       var r = recordsStore[d];
+      var safeMemo = '"' + String(r.memo || '').split('"').join('""') + '"';
       rows.push([
         d, r.medM ? '○' : '', r.medN ? '○' : '', r.medE ? '○' : '',
         r.weight || '', r.bpMSys || '', r.bpMDia || '', r.bpESys || '', r.bpEDia || '',
         r.pulseM || '', r.pulseE || '',
         r.symRest ? 'レ' : '', r.symMove ? 'レ' : '', r.symEdema ? 'レ' : '', r.symAppetite ? 'レ' : '', r.symFatigue ? 'レ' : '',
-        '"' + String(r.memo || '').replace(/"/g, '""') + '"'
+        safeMemo
       ].join(','));
     }
     var bom = new Uint8Array([239, 187, 191]);
-    var blob = new Blob([bom, rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'koriyama-hf-list-' + formatDate(new Date()) + '.csv';
-    a.click();
+    var crlf = String.fromCharCode(13, 10);
+    var blob = new Blob([bom, rows.join(crlf)], { type: 'text/csv;charset=utf-8' });
+    triggerDownload(blob, 'koriyama-hf-list-' + formatDate(new Date()) + '.csv');
   }
+
   function exportJSON() {
     var blob = new Blob([JSON.stringify(recordsStore, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'hf-check-backup-' + formatDate(new Date()) + '.json';
-    a.click();
+    triggerDownload(blob, 'hf-check-backup-' + formatDate(new Date()) + '.json');
   }
+
   function importJSON(event) {
     var file = event.target.files && event.target.files[0];
     if (!file) return;
@@ -994,10 +1032,12 @@ setTimeout(function() {
     reader.readAsText(file);
     event.target.value = '';
   }
+
   function on(id, ev, fn) {
     var el = document.getElementById(id);
     if (el) el.addEventListener(ev, fn, false);
   }
+
   function bindEvents() {
     on('font-std', 'click', function() {
       document.documentElement.style.setProperty('--base-font', '19px');
@@ -1070,6 +1110,7 @@ setTimeout(function() {
       }
     });
   }
+
   initStorage();
   bindEvents();
   var todayStr = formatDate(new Date());
