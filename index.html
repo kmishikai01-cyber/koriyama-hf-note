@@ -30,7 +30,6 @@
     line-height: 1.6;
     padding-bottom: 50px;
   }
-
   header {
     background: var(--primary);
     color: #fff;
@@ -45,16 +44,8 @@
     align-items: center;
     gap: 10px;
   }
-  header h1 {
-    margin: 0;
-    font-size: 1.25rem;
-    letter-spacing: 0.03em;
-  }
-  .font-controls {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
+  header h1 { margin: 0; font-size: 1.25rem; }
+  .font-controls { display: flex; gap: 8px; align-items: center; }
   .font-controls span { font-size: 0.9rem; font-weight: bold; }
   .font-controls button {
     background: #fff;
@@ -72,11 +63,19 @@
     color: #000;
     border-color: #000;
   }
-
   .status-bar {
     max-width: 920px;
     margin: 10px auto 0;
     padding: 0 12px;
+  }
+  .status-init {
+    background: #eceff1;
+    border: 2px solid #78909c;
+    color: #263238;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 0.95rem;
   }
   .status-ok {
     background: #ffffff;
@@ -94,15 +93,13 @@
   }
   .status-warn {
     background: #fff3e0;
-    border: 2px solid #e65100;
+    border: 3px solid #d84315;
     color: #bf360c;
     padding: 12px 14px;
     border-radius: 10px;
     font-weight: bold;
     font-size: 0.95rem;
   }
-
-  /* 大きな3つのナビゲーションボタン */
   nav.tabs {
     max-width: 920px;
     margin: 12px auto 0;
@@ -121,18 +118,14 @@
     color: var(--primary);
     cursor: pointer;
     min-height: 62px;
-    line-height: 1.3;
   }
   nav.tabs button.active {
     background: var(--primary);
     color: #fff;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
   }
-
   main { max-width: 920px; margin: 14px auto; padding: 0 12px; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
-
   .card {
     background: #fff;
     border: 2px solid #cccccc;
@@ -140,7 +133,6 @@
     padding: 18px 16px;
     margin-bottom: 16px;
   }
-
   .legend-bar {
     display: flex;
     flex-direction: column;
@@ -149,16 +141,11 @@
     font-size: 0.95rem;
     font-weight: bold;
   }
-  .badge {
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 2px solid #888;
-  }
+  .badge { padding: 8px 12px; border-radius: 8px; border: 2px solid #888; }
   .bg-pink { background: var(--pink-bg); border-color: var(--pink-border); }
   .bg-yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
   .bg-blue { background: var(--blue-bg); border-color: var(--blue-border); }
   .bg-green { background: var(--green-bg); border-color: var(--green-border); }
-
   .field-box {
     border-radius: 12px;
     padding: 16px 14px;
@@ -173,8 +160,8 @@
   }
   .prev-ref {
     display: inline-block;
-    background: rgba(255,255,255,0.85);
-    border: 1px solid #888;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid #777;
     border-radius: 6px;
     padding: 4px 10px;
     font-size: 0.95rem;
@@ -188,41 +175,33 @@
     padding-top: 8px;
     border-top: 2px dashed rgba(0,0,0,0.25);
   }
-
   input[type="date"], input.num-input, input.full-input {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: bold;
-    padding: 12px;
+    padding: 10px 12px;
     border: 2px solid #444;
     border-radius: 8px;
     background: #fff;
-    min-height: 54px;
+    min-height: 52px;
   }
-  input[type="date"] { max-width: 240px; }
-  input.num-input { width: 130px; text-align: center; }
-  input.full-input { width: 100%; font-weight: normal; font-size: 1.1rem; }
-
+  input[type="date"] { max-width: 220px; }
+  input.num-input { width: 125px; text-align: center; }
+  input.full-input { width: 100%; font-weight: normal; font-size: 1.05rem; }
   .input-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     margin-bottom: 10px;
   }
-  .unit-label { font-size: 1.1rem; font-weight: bold; }
-
-  /* 高齢者向け特大チェックボタン */
-  .check-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+  .unit-label { font-size: 1.05rem; font-weight: bold; }
+  .check-group { display: flex; flex-wrap: wrap; gap: 12px; }
   .toggle-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 115px;
-    min-height: 60px;
+    min-width: 110px;
+    min-height: 58px;
     padding: 10px 18px;
     border: 3px solid #444;
     border-radius: 10px;
@@ -232,57 +211,38 @@
     cursor: pointer;
     user-select: none;
   }
-  .toggle-btn input {
-    width: 26px;
-    height: 26px;
-    margin-right: 10px;
-    accent-color: #1b5e20;
-  }
-  .toggle-btn.checked {
-    background: #1b5e20;
-    color: #fff;
-    border-color: #0d3b12;
-  }
-  .symptom-btn {
-    width: 100%;
-    justify-content: flex-start;
-  }
-  .symptom-btn.checked {
-    background: #222222;
-    color: #fff;
-    border-color: #000;
-  }
-
+  .toggle-btn input { width: 24px; height: 24px; margin-right: 10px; }
+  .toggle-btn.checked { background: #1b5e20; color: #fff; border-color: #0d3b12; }
+  .symptom-btn { width: 100%; justify-content: flex-start; }
+  .symptom-btn.checked { background: #222222; color: #fff; border-color: #000; }
   .primary-btn {
     width: 100%;
     padding: 18px;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: bold;
     background: var(--primary);
     color: #fff;
     border: none;
     border-radius: 12px;
     cursor: pointer;
-    min-height: 64px;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    min-height: 62px;
   }
   .print-hero-btn {
     width: 100%;
     padding: 18px;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: bold;
     background: #0d47a1;
     color: #fff;
     border: none;
     border-radius: 12px;
     cursor: pointer;
-    min-height: 64px;
+    min-height: 62px;
     margin-bottom: 12px;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
   }
   .secondary-btn {
-    padding: 12px 16px;
-    font-size: 1rem;
+    padding: 10px 14px;
+    font-size: 0.98rem;
     font-weight: bold;
     background: #fff;
     color: var(--primary);
@@ -302,8 +262,6 @@
     cursor: pointer;
     min-height: 46px;
   }
-
-  /* 病院提出用シート */
   .sheet-controls {
     display: flex;
     flex-wrap: wrap;
@@ -316,7 +274,7 @@
   table.record-sheet {
     width: 100%;
     border-collapse: collapse;
-    min-width: 680px;
+    min-width: 660px;
     font-size: 0.95rem;
     background: #fff;
   }
@@ -329,10 +287,8 @@
   table.record-sheet th.row-head { width: 115px; font-weight: bold; }
   table.record-sheet tr.note-row td { font-weight: bold; font-size: 0.88rem; padding: 5px; }
   .print-only-header { display: none; }
-
-  .chart-box { margin-bottom: 20px; }
+  .chart-box { margin-bottom: 18px; }
   .chart-svg { width: 100%; height: auto; border: 1.5px solid #bbb; background: #fafafa; border-radius: 8px; }
-
   .disclaimer {
     max-width: 920px;
     margin: 20px auto 0;
@@ -341,13 +297,10 @@
     color: #444;
     border-top: 1px solid #bbb;
   }
-
   @media (max-width: 640px) {
     nav.tabs { grid-template-columns: 1fr; }
-    nav.tabs button { min-height: 54px; }
+    nav.tabs button { min-height: 52px; }
   }
-
-  /* 病院提出用 A4印刷レイアウト */
   @media print {
     header, nav.tabs, .status-bar, .no-print, .disclaimer { display: none !important; }
     body { background: #fff; padding: 0; font-size: 10.5pt; }
@@ -379,7 +332,7 @@
       print-color-adjust: exact;
     }
     .print-chart-section { page-break-inside: avoid; margin-top: 10px; }
-    .chart-svg { max-height: 135px; }
+    .chart-svg { max-height: 130px; }
   }
 </style>
 </head>
@@ -390,24 +343,48 @@
     <h1>こおりやま心不全セルフチェックノート</h1>
     <div class="font-controls">
       <span>文字の大きさ:</span>
-      <button type="button" onclick="setFontSize(19, this)" class="active">標準</button>
-      <button type="button" onclick="setFontSize(23, this)">特大</button>
+      <button type="button" id="font-std" class="active">標準</button>
+      <button type="button" id="font-xl">特大</button>
     </div>
   </div>
 </header>
 
+<noscript>
+  <div class="status-bar">
+    <div class="status-warn">
+      【原因特定】お使いのブラウザで「JavaScript（プログラム動作）」がブロック（無効）に設定されています。<br>
+      Chromeのアドレスバー（URL欄）左端のアイコン →「サイトの設定」→「JavaScript」を「許可」に変更して再読み込みしてください（職場PCで変更できない場合はネットワーク管理者の制限です）。
+    </div>
+  </div>
+</noscript>
+
 <div class="status-bar" id="status-container">
-  <div class="status-init">読み込み中です…</div>
+  <div class="status-init">起動しています…</div>
 </div>
 
+<script>
+window.__hfLoaded = false;
+window.onerror = function(msg, url, line) {
+  var b = document.getElementById('status-container');
+  if (b) b.innerHTML = '<div class="status-warn">プログラムエラー（' + line + '行目）：' + msg + '</div>';
+};
+setTimeout(function() {
+  if (!window.__hfLoaded) {
+    var b = document.getElementById('status-container');
+    if (b && b.innerHTML.indexOf('プログラムエラー') === -1) {
+      b.innerHTML = '<div class="status-warn">⚠ プログラムの後半が読み込まれていません。GitHubへの貼り付け時に後半が切れているか、外部スクリプト制限がかかっています。</div>';
+    }
+  }
+}, 1500);
+</script>
+
 <nav class="tabs">
-  <button type="button" id="tabbtn-input" class="active" onclick="switchTab('input')">① きょうの記録</button>
-  <button type="button" id="tabbtn-hospital" onclick="switchTab('hospital')">② 病院で見せる・印刷</button>
-  <button type="button" id="tabbtn-guide" onclick="switchTab('guide')">③ 手帳のせつめい</button>
+  <button type="button" id="tabbtn-input" class="active">① きょうの記録</button>
+  <button type="button" id="tabbtn-hospital">② 病院で見せる・印刷</button>
+  <button type="button" id="tabbtn-guide">③ 手帳のせつめい</button>
 </nav>
 
 <main>
-  <!-- タブ1: きょうの記録 -->
   <section id="tab-input" class="tab-panel active">
     <div class="card">
       <div class="legend-bar">
@@ -419,17 +396,19 @@
       <div class="field-box">
         <label class="field-title" for="rec-date">記録する日付（入力すると自動で保存されます）</label>
         <div class="input-row">
-          <input type="date" id="rec-date" onchange="onDateChange()">
-          <button type="button" class="secondary-btn" onclick="setToday()">きょうに戻す</button>
+          <button type="button" class="secondary-btn" id="btn-prev-day">◀ 前の日</button>
+          <input type="date" id="rec-date">
+          <button type="button" class="secondary-btn" id="btn-next-day">次の日 ▶</button>
+          <button type="button" class="secondary-btn" id="btn-today">きょうに戻す</button>
         </div>
       </div>
 
       <div class="field-box bg-green">
         <span class="field-title">1. おくすりのんだ（飲んだら押してください）</span>
         <div class="check-group">
-          <label class="toggle-btn"><input type="checkbox" id="med-m" onchange="onCheckChange(this)">朝</label>
-          <label class="toggle-btn"><input type="checkbox" id="med-n" onchange="onCheckChange(this)">昼</label>
-          <label class="toggle-btn"><input type="checkbox" id="med-e" onchange="onCheckChange(this)">夕</label>
+          <label class="toggle-btn"><input type="checkbox" id="med-m">朝</label>
+          <label class="toggle-btn"><input type="checkbox" id="med-n">昼</label>
+          <label class="toggle-btn"><input type="checkbox" id="med-e">夕</label>
         </div>
       </div>
 
@@ -437,7 +416,7 @@
         <label class="field-title" for="weight">2. 体重（朝起きてトイレの後に測ります）</label>
         <div id="prev-weight-box"></div>
         <div class="input-row">
-          <input type="text" class="num-input" id="weight" inputmode="decimal" placeholder="例 63.0" oninput="autoSave()" onblur="formatNumInput(this)">
+          <input type="text" class="num-input" id="weight" inputmode="decimal" placeholder="例 63.0">
           <span class="unit-label">kg</span>
         </div>
         <div class="guide-note">【目安】2、3日で3kg以上増えたら、2,3日のうちに受診しましょう</div>
@@ -447,15 +426,15 @@
         <span class="field-title">3. 血圧（上と下の数字を入れます）</span>
         <div class="input-row">
           <span class="unit-label">朝：</span>
-          <input type="text" class="num-input" id="bp-m-sys" inputmode="numeric" placeholder="上 118" oninput="autoSave()" onblur="formatNumInput(this)">
+          <input type="text" class="num-input" id="bp-m-sys" inputmode="numeric" placeholder="上 118">
           <span class="unit-label">／</span>
-          <input type="text" class="num-input" id="bp-m-dia" inputmode="numeric" placeholder="下 74" oninput="autoSave()" onblur="formatNumInput(this)">
+          <input type="text" class="num-input" id="bp-m-dia" inputmode="numeric" placeholder="下 74">
         </div>
         <div class="input-row">
           <span class="unit-label">夕：</span>
-          <input type="text" class="num-input" id="bp-e-sys" inputmode="numeric" placeholder="上 122" oninput="autoSave()" onblur="formatNumInput(this)">
+          <input type="text" class="num-input" id="bp-e-sys" inputmode="numeric" placeholder="上 122">
           <span class="unit-label">／</span>
-          <input type="text" class="num-input" id="bp-e-dia" inputmode="numeric" placeholder="下 68" oninput="autoSave()" onblur="formatNumInput(this)">
+          <input type="text" class="num-input" id="bp-e-dia" inputmode="numeric" placeholder="下 68">
         </div>
       </div>
 
@@ -463,12 +442,12 @@
         <span class="field-title">4. 脈拍（1分間の脈の数）</span>
         <div class="input-row">
           <span class="unit-label">朝：</span>
-          <input type="text" class="num-input" id="pulse-m" inputmode="numeric" placeholder="例 68" oninput="autoSave()" onblur="formatNumInput(this)">
+          <input type="text" class="num-input" id="pulse-m" inputmode="numeric" placeholder="例 68">
           <span class="unit-label">回/分</span>
         </div>
         <div class="input-row">
           <span class="unit-label">夕：</span>
-          <input type="text" class="num-input" id="pulse-e" inputmode="numeric" placeholder="例 74" oninput="autoSave()" onblur="formatNumInput(this)">
+          <input type="text" class="num-input" id="pulse-e" inputmode="numeric" placeholder="例 74">
           <span class="unit-label">回/分</span>
         </div>
         <div class="guide-note">【目安】脈120回/分以上で、すぐに受診しましょう。</div>
@@ -476,51 +455,46 @@
 
       <div class="field-box bg-pink">
         <span class="field-title">5. 安静時息切れ（じっとしていても息苦しい）</span>
-        <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-rest" onchange="onCheckChange(this)">安静時に息切れがある</label>
+        <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-rest">安静時に息切れがある</label>
         <div class="guide-note">【目安】症状あればチェックです。すぐに受診しましょう。</div>
       </div>
 
       <div class="field-box bg-yellow">
         <span class="field-title">6. 動いた時の息切れ（いつも以上に息が切れる）</span>
-        <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-move" onchange="onCheckChange(this)">動いた時に息切れがある</label>
+        <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-move">動いた時に息切れがある</label>
         <div class="guide-note">【目安】いつも以上に症状あればチェックです。2,3日のうちに受診しましょう。</div>
       </div>
 
       <div class="field-box bg-blue">
         <span class="field-title">7. その他の症状（いつも以上に感じたら押す）</span>
         <div class="check-group">
-          <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-edema" onchange="onCheckChange(this)">むくみ（足に指のあとがつく）</label>
-          <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-appetite" onchange="onCheckChange(this)">食欲がない</label>
-          <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-fatigue" onchange="onCheckChange(this)">だるい・疲れる</label>
+          <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-edema">むくみ（足に指のあとがつく）</label>
+          <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-appetite">食欲がない</label>
+          <label class="toggle-btn symptom-btn"><input type="checkbox" id="sym-fatigue">だるい・疲れる</label>
         </div>
         <div class="guide-note">【目安】いつも以上に感じたらチェックです。5日以上続けば受診しましょう。</div>
       </div>
 
       <div class="field-box">
         <label class="field-title" for="memo">8. 出来事・メモ（お名前は書かないでください）</label>
-        <input type="text" id="memo" class="full-input" maxlength="60" placeholder="例：散歩した、そうじ、町内会など" oninput="autoSave()">
+        <input type="text" id="memo" class="full-input" maxlength="60" placeholder="例：散歩した、そうじ、町内会など">
       </div>
 
-      <button type="button" class="primary-btn" onclick="saveAndGoHospital()">記録を確認して「病院提出・印刷」へ進む ▶</button>
+      <button type="button" class="primary-btn" id="btn-go-hospital">記録を確認して「病院で見せる・印刷」へ進む ▶</button>
     </div>
   </section>
 
-  <!-- タブ2: 病院で見せる・印刷する -->
   <section id="tab-hospital" class="tab-panel">
     <div class="card no-print" style="background:#f0f7ff; border-color:#1976d2;">
-      <h2 style="margin:0 0 8px; font-size:1.15rem; color:#0d47a1;">🏥 病院・先生への提出方法</h2>
+      <h2 style="margin:0 0 8px; font-size:1.15rem; color:#0d47a1;">病院・先生への提出方法</h2>
       <p style="margin:0 0 12px; font-size:0.95rem;">
-        診察室では<strong>このまま下の画面を先生に見せる</strong>か、下の青いボタンから<strong>紙に印刷（A4用紙1枚）</strong>して受付・担当医へお渡しください。
+        診察室では<strong>このまま下の画面を先生に見せる</strong>か、下の青いボタンから<strong>A4用紙に印刷（またはPDF保存）</strong>してお渡しください。
       </p>
-      <button type="button" class="print-hero-btn" onclick="window.print()">🖨️ 病院提出用に印刷する（またはPDF保存）</button>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="secondary-btn" onclick="exportCSV()">📄 ご家族・訪問看護に送る（表データ保存）</button>
-        <button type="button" class="secondary-btn" onclick="downloadSelfContainedHTML()">💾 控えをこの端末にファイル保存</button>
-      </div>
+      <button type="button" class="print-hero-btn" id="btn-print">病院提出用に印刷する（またはPDF保存）</button>
+      <button type="button" class="secondary-btn" id="btn-csv">ご家族・訪問看護・病院送付用の表データ保存（Excel用CSV）</button>
     </div>
 
     <div class="card">
-      <!-- 印刷時のみ表示される病院提出用ヘッダー（お名前は手書き運用） -->
       <div class="print-only-header">
         <div class="print-title-row">
           <strong style="font-size:13pt;">こおりやま心不全セルフチェックシート（提出用記録表）</strong>
@@ -534,9 +508,9 @@
 
       <div class="sheet-controls no-print">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="secondary-btn" onclick="shiftWeek(-7)">◀ 前の1週間</button>
-          <button type="button" class="secondary-btn" onclick="resetWeekToday()">今週（直近7日）</button>
-          <button type="button" class="secondary-btn" onclick="shiftWeek(7)">次の1週間 ▶</button>
+          <button type="button" class="secondary-btn" id="btn-week-prev">◀ 前の1週間</button>
+          <button type="button" class="secondary-btn" id="btn-week-now">今週（直近7日）</button>
+          <button type="button" class="secondary-btn" id="btn-week-next">次の1週間 ▶</button>
         </div>
       </div>
 
@@ -548,7 +522,6 @@
 
       <div class="table-wrap" id="sheet-container"></div>
 
-      <!-- グラフもそのまま下に表示・印刷可能 -->
       <div class="print-chart-section">
         <h3 style="margin:14px 0 8px; font-size:1.05rem;">体重・血圧・脈拍の変化グラフ（14日間）</h3>
         <div class="chart-box">
@@ -567,7 +540,6 @@
     </div>
   </section>
 
-  <!-- タブ3: 手帳のせつめい・管理 -->
   <section id="tab-guide" class="tab-panel">
     <div class="card">
       <h2 style="margin-top:0; font-size:1.15rem;">こういうときは、受診しよう！（手帳6ページ）</h2>
@@ -603,138 +575,99 @@
 
     <div class="card">
       <h2 style="margin-top:0; font-size:1.1rem;">機種変更時のデータ引き継ぎ・消去</h2>
-      <p style="font-size:0.92rem;">記録は外部サーバーには送られず、お使いの端末のブラウザ内にのみ安全に保存されます。</p>
+      <p style="font-size:0.92rem;">記録は外部サーバーには送られず、お使いの端末内にのみ保存されます。</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <button type="button" class="secondary-btn" onclick="exportJSON()">引き継ぎ用ファイルを保存</button>
+        <button type="button" class="secondary-btn" id="btn-export-json">引き継ぎ用ファイルを保存</button>
         <label class="secondary-btn" style="display:inline-flex; align-items:center;">
           引き継ぎファイルを読み込む
-          <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)">
+          <input type="file" id="input-import-json" accept=".json" style="display:none;">
         </label>
       </div>
-      <button type="button" class="danger-btn" onclick="clearAllData()">端末内の記録をすべて消去する</button>
+      <button type="button" class="danger-btn" id="btn-clear-all">端末内の記録をすべて消去する</button>
     </div>
   </section>
 </main>
 
 <div class="disclaimer">
-  【ご利用上の注意】本ツールは「こおりやま心不全セルフチェックシート（一般社団法人 郡山医師会）」に基づく日々の自己記録を補助する電子ノートであり、診断・治療・医学的判定を行う医療機器ではありません。アプリによる自動判定や警告は行いませんので、体調に変化がある場合は冊子の目安および主治医の指示に従い医療機関へご相談ください。お名前・連絡先は印刷した用紙にご記入ください。
+  【ご利用上の注意】本ツールは「こおりやま心不全セルフチェックシート（一般社団法人 郡山医師会）」に基づく日々の自己記録を補助する電子ノートであり、診断・治療・医学的判定を行う医療機器ではありません。自動判定や警告は行いませんので、体調に変化がある場合は冊子の目安および主治医の指示に従い医療機関へご相談ください。お名前・診察券番号は印刷した用紙に手書きでご記入ください。
 </div>
 
-<script id="embedded-records" type="application/json">{}</script>
-
 <script>
+(function() {
   var STORAGE_KEY = 'koriyama_hf_records_v2';
   var storageAvailable = false;
   var recordsStore = {};
   var weekEndDate = '';
-
+  function mergeObj(target, src) {
+    if (!src || typeof src !== 'object') return target;
+    for (var k in src) {
+      if (Object.prototype.hasOwnProperty.call(src, k)) target[k] = src[k];
+    }
+    return target;
+  }
   function formatDate(d) {
     var y = d.getFullYear();
     var m = ('0' + (d.getMonth() + 1)).slice(-2);
     var day = ('0' + d.getDate()).slice(-2);
     return y + '-' + m + '-' + day;
   }
-
   function addDays(dateStr, diff) {
-    var p = dateStr.split('-');
+    var p = String(dateStr || '').split('-');
+    if (p.length !== 3) return formatDate(new Date());
     var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
     dt.setDate(dt.getDate() + diff);
     return formatDate(dt);
   }
-
   function esc(str) {
-    return String(str || '').replace(/[&<>"']/g, function(s) {
-      return {'&':'&','<':'<','>':'>','"':'"',"'":'''}[s];
-    });
+    var map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+    return String(str || '').replace(/[&<>"']/g, function(s) { return map[s]; });
   }
-
   function normalizeNum(val) {
     if (val === null || val === undefined) return '';
     var s = String(val).replace(/[０-９]/g, function(ch) {
-      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+      return String.fromCharCode(ch.charCodeAt(0) - 65248);
     }).replace(/[．。，、,]/g, '.').replace(/[^0-9.]/g, '');
     var parts = s.split('.');
     if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
     return s;
   }
-
-  function formatNumInput(el) {
-    el.value = normalizeNum(el.value);
-    autoSave();
-  }
-
   function initStorage() {
-    var embedded = {};
     try {
-      var embEl = document.getElementById('embedded-records');
-      if (embEl && embEl.textContent) embedded = JSON.parse(embEl.textContent);
-    } catch (e) { embedded = {}; }
-
-    try {
-      var testKey = '__hf_storage_test__';
-      localStorage.setItem(testKey, '1');
-      localStorage.removeItem(testKey);
+      var t = '__hf_test__';
+      localStorage.setItem(t, '1');
+      localStorage.removeItem(t);
       storageAvailable = true;
     } catch (e) {
       storageAvailable = false;
     }
-
-    var localData = {};
     if (storageAvailable) {
       try {
         var oldRaw = localStorage.getItem('koriyama_hf_records_v1');
-        if (oldRaw) localData = Object.assign(localData, JSON.parse(oldRaw));
+        if (oldRaw) mergeObj(recordsStore, JSON.parse(oldRaw));
         var raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) localData = Object.assign(localData, JSON.parse(raw));
+        if (raw) mergeObj(recordsStore, JSON.parse(raw));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsStore));
       } catch (e) {}
-    }
-
-    recordsStore = Object.assign({}, embedded, localData);
-    if (storageAvailable) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsStore)); } catch (e) {}
     }
     renderStatusBar('');
   }
-
+  function renderStatusBar(msg) {
+    var count = Object.keys(recordsStore).length;
+    var box = document.getElementById('status-container');
+    if (!box) return;
+    if (storageAvailable) {
+      var info = msg ? ('✓ ' + esc(msg)) : '● 自動保存が有効です（この端末に安全に記録されます）';
+      box.innerHTML = '<div class="status-ok"><span>' + info + '</span><span>記録日数：<strong>' + count + '日分</strong></span></div>';
+    } else {
+      box.innerHTML = '<div class="status-warn">⚠ ブラウザの設定（シークレットモードやCookieブロック等）により自動保存が制限されています。通常モードのChromeまたはSafariで開いてください。</div>';
+    }
+  }
   function persistRecords(msg) {
     if (storageAvailable) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsStore)); } catch (e) { storageAvailable = false; }
     }
     renderStatusBar(msg);
   }
-
-  function renderStatusBar(msg) {
-    var count = Object.keys(recordsStore).length;
-    var box = document.getElementById('status-container');
-    if (storageAvailable) {
-      var info = msg ? ('✓ ' + esc(msg)) : '● 自動保存中（この端末に安全に記録されます）';
-      box.innerHTML = '<div class="status-ok"><span>' + info + '</span><span>記録日数：<strong>' + count + '日分</strong></span></div>';
-    } else {
-      box.innerHTML = '<div class="status-warn">⚠ Safari または Chrome で開いてください（現在の開き方では自動保存が制限されています）</div>';
-    }
-  }
-
-  function setFontSize(px, btn) {
-    document.documentElement.style.setProperty('--base-font', px + 'px');
-    var btns = document.querySelectorAll('.font-controls button');
-    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
-    btn.classList.add('active');
-  }
-
-  function switchTab(name) {
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
-    document.getElementById('tab-' + name).classList.add('active');
-    var btns = document.querySelectorAll('nav.tabs button');
-    for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
-    document.getElementById('tabbtn-' + name).classList.add('active');
-    if (name === 'hospital') {
-      renderWeekSheet();
-      renderCharts();
-    }
-    window.scrollTo(0, 0);
-  }
-
   function syncToggleStyle(checkbox) {
     var label = checkbox.parentNode;
     if (label && label.classList) {
@@ -742,30 +675,12 @@
       else label.classList.remove('checked');
     }
   }
-
-  function onCheckChange(checkbox) {
-    syncToggleStyle(checkbox);
-    autoSave();
-  }
-
-  function setToday() {
-    var t = formatDate(new Date());
-    document.getElementById('rec-date').value = t;
-    onDateChange();
-  }
-
-  function onDateChange() {
-    var d = document.getElementById('rec-date').value;
-    if (!d) return;
-    weekEndDate = d;
-    loadDateRecord(d);
-  }
-
   function updatePrevWeightHint(currentDateStr) {
     var box = document.getElementById('prev-weight-box');
+    if (!box) return;
     var keys = Object.keys(recordsStore).sort().reverse();
-    for (var i = 0; i < keys.length; i++) {
-      if (keys[i] < currentDateStr && recordsStore[keys[i]].weight) {
+    for (var i = 0; i < keys.length; i += 1) {
+      if (keys[i] < currentDateStr && recordsStore[keys[i]] && recordsStore[keys[i]].weight) {
         var p = keys[i].split('-');
         box.innerHTML = '<div class="prev-ref">前回の記録（' + Number(p[1]) + '月' + Number(p[2]) + '日）：' + esc(recordsStore[keys[i]].weight) + ' kg</div>';
         return;
@@ -773,7 +688,6 @@
     }
     box.innerHTML = '';
   }
-
   function loadDateRecord(dateStr) {
     updatePrevWeightHint(dateStr);
     var rec = recordsStore[dateStr] || {};
@@ -782,10 +696,12 @@
       ['sym-rest', rec.symRest], ['sym-move', rec.symMove],
       ['sym-edema', rec.symEdema], ['sym-appetite', rec.symAppetite], ['sym-fatigue', rec.symFatigue]
     ];
-    for (var i = 0; i < checks.length; i++) {
+    for (var i = 0; i < checks.length; i += 1) {
       var el = document.getElementById(checks[i][0]);
-      el.checked = Boolean(checks[i][1]);
-      syncToggleStyle(el);
+      if (el) {
+        el.checked = Boolean(checks[i][1]);
+        syncToggleStyle(el);
+      }
     }
     document.getElementById('weight').value = rec.weight !== undefined ? rec.weight : '';
     document.getElementById('bp-m-sys').value = rec.bpMSys !== undefined ? rec.bpMSys : '';
@@ -796,7 +712,6 @@
     document.getElementById('pulse-e').value = rec.pulseE !== undefined ? rec.pulseE : '';
     document.getElementById('memo').value = rec.memo !== undefined ? rec.memo : '';
   }
-
   function collectFormRecord() {
     return {
       medM: document.getElementById('med-m').checked,
@@ -814,16 +729,14 @@
       symEdema: document.getElementById('sym-edema').checked,
       symAppetite: document.getElementById('sym-appetite').checked,
       symFatigue: document.getElementById('sym-fatigue').checked,
-      memo: document.getElementById('memo').value.trim()
+      memo: String(document.getElementById('memo').value || '').replace(/^\s+|\s+$/g, '')
     };
   }
-
   function isRecordEmpty(r) {
     return !(r.medM || r.medN || r.medE || r.weight || r.bpMSys || r.bpMDia ||
              r.bpESys || r.bpEDia || r.pulseM || r.pulseE || r.symRest ||
              r.symMove || r.symEdema || r.symAppetite || r.symFatigue || r.memo);
   }
-
   function autoSave() {
     var dateInput = document.getElementById('rec-date');
     if (!dateInput.value) dateInput.value = formatDate(new Date());
@@ -837,119 +750,114 @@
       persistRecords(jpDate + ' の入力を消去しました');
     } else {
       recordsStore[dateStr] = rec;
-      persistRecords(jpDate + ' の記録を保存しました');
+      persistRecords(jpDate + ' の記録を自動保存しました');
     }
   }
-
-  function saveAndGoHospital() {
-    autoSave();
-    switchTab('hospital');
+  function switchTab(name) {
+    var names = ['input', 'hospital', 'guide'];
+    for (var i = 0; i < names.length; i += 1) {
+      var panel = document.getElementById('tab-' + names[i]);
+      var btn = document.getElementById('tabbtn-' + names[i]);
+      if (panel) panel.className = (names[i] === name) ? 'tab-panel active' : 'tab-panel';
+      if (btn) btn.className = (names[i] === name) ? 'active' : '';
+    }
+    if (name === 'hospital') {
+      renderWeekSheet();
+      renderCharts();
+    }
+    window.scrollTo(0, 0);
   }
-
-  function shiftWeek(days) {
-    weekEndDate = addDays(weekEndDate, days);
-    renderWeekSheet();
-    renderCharts();
-  }
-
-  function resetWeekToday() {
-    weekEndDate = formatDate(new Date());
-    renderWeekSheet();
-    renderCharts();
-  }
-
   function renderWeekSheet() {
     if (!weekEndDate) weekEndDate = document.getElementById('rec-date').value || formatDate(new Date());
     var dates = [];
-    for (var i = 6; i >= 0; i--) dates.push(addDays(weekEndDate, -i));
-
+    for (var i = 6; i >= 0; i -= 1) dates.push(addDays(weekEndDate, -i));
     var html = '<table class="record-sheet"><thead><tr><th class="row-head">月/日</th>';
-    for (var j = 0; j < dates.length; j++) {
+    var j = 0;
+    for (j = 0; j < dates.length; j += 1) {
       var p = dates[j].split('-');
       html += '<th>' + Number(p[1]) + '/' + Number(p[2]) + '</th>';
     }
     html += '</tr></thead><tbody>';
-
     html += '<tr class="bg-green"><th class="row-head">おくすり<br>のんだ</th>';
-    for (j = 0; j < dates.length; j++) {
+    for (j = 0; j < dates.length; j += 1) {
       var r = recordsStore[dates[j]] || {};
       html += '<td style="font-size:0.85rem;">' + (r.medM ? '●朝' : '・朝') + '<br>' + (r.medN ? '●昼' : '・昼') + '<br>' + (r.medE ? '●夕' : '・夕') + '</td>';
     }
-    html += '</tr>';
-
-    html += '<tr class="bg-yellow"><th class="row-head">体重</th>';
-    for (j = 0; j < dates.length; j++) {
+    html += '</tr><tr class="bg-yellow"><th class="row-head">体重</th>';
+    for (j = 0; j < dates.length; j += 1) {
       var rw = recordsStore[dates[j]] || {};
       html += '<td><strong>' + (rw.weight ? esc(rw.weight) + ' kg' : 'kg') + '</strong></td>';
     }
     html += '</tr><tr class="bg-yellow note-row"><td colspan="8">2、3日で3kg以上増えたら、2,3日のうちに受診しましょう</td></tr>';
-
     html += '<tr class="bg-green"><th class="row-head">朝血圧</th>';
-    for (j = 0; j < dates.length; j++) {
+    for (j = 0; j < dates.length; j += 1) {
       var rb1 = recordsStore[dates[j]] || {};
       html += '<td>' + ((rb1.bpMSys || rb1.bpMDia) ? esc(rb1.bpMSys) + '/' + esc(rb1.bpMDia) : '／') + '</td>';
     }
     html += '</tr><tr class="bg-green"><th class="row-head">夕血圧</th>';
-    for (j = 0; j < dates.length; j++) {
+    for (j = 0; j < dates.length; j += 1) {
       var rb2 = recordsStore[dates[j]] || {};
       html += '<td>' + ((rb2.bpESys || rb2.bpEDia) ? esc(rb2.bpESys) + '/' + esc(rb2.bpEDia) : '／') + '</td>';
     }
-    html += '</tr>';
-
-    html += '<tr class="bg-pink"><th class="row-head">朝脈拍</th>';
-    for (j = 0; j < dates.length; j++) {
+    html += '</tr><tr class="bg-pink"><th class="row-head">朝脈拍</th>';
+    for (j = 0; j < dates.length; j += 1) {
       var rp1 = recordsStore[dates[j]] || {};
       html += '<td>' + (rp1.pulseM ? esc(rp1.pulseM) + ' 回/分' : '回/分') + '</td>';
     }
     html += '</tr><tr class="bg-pink"><th class="row-head">夕脈拍</th>';
-    for (j = 0; j < dates.length; j++) {
+    for (j = 0; j < dates.length; j += 1) {
       var rp2 = recordsStore[dates[j]] || {};
       html += '<td>' + (rp2.pulseE ? esc(rp2.pulseE) + ' 回/分' : '回/分') + '</td>';
     }
     html += '</tr><tr class="bg-pink note-row"><td colspan="8">脈120回/分以上で、すぐに受診しましょう。</td></tr>';
-
     html += '<tr class="bg-pink"><th class="row-head">安静時<br>息切れ</th>';
-    for (j = 0; j < dates.length; j++) {
+    for (j = 0; j < dates.length; j += 1) {
       html += '<td style="font-size:1.15rem;">' + ((recordsStore[dates[j]] && recordsStore[dates[j]].symRest) ? '☑' : '☐') + '</td>';
     }
     html += '</tr><tr class="bg-pink note-row"><td colspan="8">症状あれば、☑です。すぐに受診しましょう。</td></tr>';
-
     html += '<tr class="bg-yellow"><th class="row-head">動いた時の<br>息切れ</th>';
-    for (j = 0; j < dates.length; j++) {
+    for (j = 0; j < dates.length; j += 1) {
       html += '<td style="font-size:1.15rem;">' + ((recordsStore[dates[j]] && recordsStore[dates[j]].symMove) ? '☑' : '☐') + '</td>';
     }
     html += '</tr><tr class="bg-yellow note-row"><td colspan="8">いつも以上に症状あれば、☑です。2,3日のうちに受診しましょう。</td></tr>';
-
     var blueItems = [['むくみ', 'symEdema'], ['食欲ない', 'symAppetite'], ['だるい<br>疲れる', 'symFatigue']];
-    for (var b = 0; b < blueItems.length; b++) {
+    for (var b = 0; b < blueItems.length; b += 1) {
       html += '<tr class="bg-blue"><th class="row-head">' + blueItems[b][0] + '</th>';
-      for (j = 0; j < dates.length; j++) {
+      for (j = 0; j < dates.length; j += 1) {
         var recB = recordsStore[dates[j]];
         html += '<td style="font-size:1.15rem;">' + ((recB && recB[blueItems[b][1]]) ? '☑' : '☐') + '</td>';
       }
       html += '</tr>';
     }
     html += '<tr class="bg-blue note-row"><td colspan="8">いつも以上に感じたら☑です。5日以上続けば受診しましょう。</td></tr>';
-
     html += '<tr><th class="row-head">出来事<br>メモ</th>';
-    for (j = 0; j < dates.length; j++) {
+    for (j = 0; j < dates.length; j += 1) {
       var rm = recordsStore[dates[j]] || {};
       html += '<td style="font-size:0.82rem; word-break:break-all;">' + esc(rm.memo) + '</td>';
     }
     html += '</tr></tbody></table>';
     document.getElementById('sheet-container').innerHTML = html;
   }
-
+  function extractSeries(dates, key) {
+    var arr = [];
+    for (var i = 0; i < dates.length; i += 1) {
+      var r = recordsStore[dates[i]];
+      if (!r || r[key] === undefined || r[key] === '' || isNaN(Number(r[key]))) arr.push(null);
+      else arr.push(Number(r[key]));
+    }
+    return arr;
+  }
   function renderSimpleSVG(containerId, dates, seriesList) {
-    var W = 640, H = 190, padL = 48, padR = 16, padT = 18, padB = 32;
+    var W = 640, H = 185, padL = 48, padR = 16, padT = 18, padB = 32;
     var vals = [];
-    for (var s = 0; s < seriesList.length; s++) {
-      for (var i = 0; i < seriesList[s].values.length; i++) {
+    var s = 0, i = 0;
+    for (s = 0; s < seriesList.length; s += 1) {
+      for (i = 0; i < seriesList[s].values.length; i += 1) {
         if (seriesList[s].values[i] !== null) vals.push(seriesList[s].values[i]);
       }
     }
     if (vals.length === 0) {
-      document.getElementById(containerId).innerHTML = '<p style="color:#555; font-size:0.9rem;">まだ数値の記録がありません。</p>';
+      document.getElementById(containerId).innerHTML = '<p style="color:#555; font-size:0.9rem; margin:6px 0;">まだ数値の記録がありません。</p>';
       return;
     }
     var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
@@ -957,74 +865,73 @@
     var padV = (maxV - minV) * 0.15;
     minV = Math.floor(minV - padV);
     maxV = Math.ceil(maxV + padV);
-
     function xPos(idx) { return padL + (idx / (dates.length - 1)) * (W - padL - padR); }
     function yPos(v) { return padT + (1 - (v - minV) / (maxV - minV)) * (H - padT - padB); }
-
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg">';
-    for (var g = 0; g <= 3; g++) {
+    for (var g = 0; g <= 3; g += 1) {
       var val = minV + ((maxV - minV) * g) / 3;
       var y = yPos(val);
       svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#ddd" />';
       svg += '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" font-size="12" text-anchor="end" fill="#333">' + (Math.round(val * 10) / 10) + '</text>';
     }
-    for (var d = 0; d < dates.length; d++) {
+    for (var d = 0; d < dates.length; d += 1) {
       if (d % 2 === 0 || d === dates.length - 1) {
         var p = dates[d].split('-');
         svg += '<text x="' + xPos(d) + '" y="' + (H - 8) + '" font-size="12" text-anchor="middle" fill="#333">' + Number(p[1]) + '/' + Number(p[2]) + '</text>';
       }
     }
-    for (s = 0; s < seriesList.length; s++) {
+    for (s = 0; s < seriesList.length; s += 1) {
       var ser = seriesList[s];
       var pts = [];
-      for (i = 0; i < ser.values.length; i++) {
+      for (i = 0; i < ser.values.length; i += 1) {
         if (ser.values[i] !== null) pts.push(xPos(i) + ',' + yPos(ser.values[i]));
       }
       if (pts.length > 1) {
         svg += '<polyline fill="none" stroke="' + ser.color + '" stroke-width="3" ' + (ser.dashed ? 'stroke-dasharray="5,4"' : '') + ' points="' + pts.join(' ') + '" />';
       }
-      for (i = 0; i < ser.values.length; i++) {
-        if (ser.values[i] !== null) {
-          svg += '<circle cx="' + xPos(i) + '" cy="' + yPos(ser.values[i]) + '" r="4.5" fill="' + ser.color + '" />';
-        }
+      for (i = 0; i < ser.values.length; i += 1) {
+        if (ser.values[i] !== null) svg += '<circle cx="' + xPos(i) + '" cy="' + yPos(ser.values[i]) + '" r="4.5" fill="' + ser.color + '" />';
       }
     }
     svg += '</svg>';
     document.getElementById(containerId).innerHTML = svg;
   }
-
   function renderCharts() {
     var baseDate = weekEndDate || document.getElementById('rec-date').value || formatDate(new Date());
     var dates = [];
-    for (var i = 13; i >= 0; i--) dates.push(addDays(baseDate, -i));
-    function numOrNull(d, key) {
-      var r = recordsStore[d];
-      if (!r || r[key] === undefined || r[key] === '' || isNaN(Number(r[key]))) return null;
-      return Number(r[key]);
-    }
-    renderSimpleSVG('chart-weight', dates, [{ color: '#2e7d32', dashed: false, values: dates.map(function(d){ return numOrNull(d, 'weight'); }) }]);
+    for (var i = 13; i >= 0; i -= 1) dates.push(addDays(baseDate, -i));
+    renderSimpleSVG('chart-weight', dates, [{ color: '#2e7d32', dashed: false, values: extractSeries(dates, 'weight') }]);
     renderSimpleSVG('chart-bp', dates, [
-      { color: '#1565c0', dashed: false, values: dates.map(function(d){ return numOrNull(d, 'bpMSys'); }) },
-      { color: '#1565c0', dashed: true,  values: dates.map(function(d){ return numOrNull(d, 'bpMDia'); }) }
+      { color: '#1565c0', dashed: false, values: extractSeries(dates, 'bpMSys') },
+      { color: '#1565c0', dashed: true, values: extractSeries(dates, 'bpMDia') }
     ]);
     renderSimpleSVG('chart-pulse', dates, [
-      { color: '#c62828', dashed: false, values: dates.map(function(d){ return numOrNull(d, 'pulseM'); }) },
-      { color: '#ef6c00', dashed: true,  values: dates.map(function(d){ return numOrNull(d, 'pulseE'); }) }
+      { color: '#c62828', dashed: false, values: extractSeries(dates, 'pulseM') },
+      { color: '#ef6c00', dashed: true, values: extractSeries(dates, 'pulseE') }
     ]);
   }
-
-  function downloadSelfContainedHTML() {
-    var embEl = document.getElementById('embedded-records');
-    var safeJson = JSON.stringify(recordsStore).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
-    embEl.textContent = safeJson;
-    var fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+  function exportCSV() {
+    var keys = Object.keys(recordsStore).sort();
+    var header = ['日付','薬朝','薬昼','薬夕','体重kg','朝血圧上','朝血圧下','夕血圧上','夕血圧下','朝脈拍','夕脈拍','安静時息切れ','労作時息切れ','むくみ','食欲ない','だるい疲れる','メモ'];
+    var rows = [header.join(',')];
+    for (var i = 0; i < keys.length; i += 1) {
+      var d = keys[i];
+      var r = recordsStore[d];
+      rows.push([
+        d, r.medM ? '○' : '', r.medN ? '○' : '', r.medE ? '○' : '',
+        r.weight || '', r.bpMSys || '', r.bpMDia || '', r.bpESys || '', r.bpEDia || '',
+        r.pulseM || '', r.pulseE || '',
+        r.symRest ? 'レ' : '', r.symMove ? 'レ' : '', r.symEdema ? 'レ' : '', r.symAppetite ? 'レ' : '', r.symFatigue ? 'レ' : '',
+        '"' + String(r.memo || '').replace(/"/g, '""') + '"'
+      ].join(','));
+    }
+    var bom = new Uint8Array([239, 187, 191]);
+    var blob = new Blob([bom, rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'koriyama-hf-note-' + formatDate(new Date()) + '.html';
+    a.download = 'koriyama-hf-list-' + formatDate(new Date()) + '.csv';
     a.click();
   }
-
   function exportJSON() {
     var blob = new Blob([JSON.stringify(recordsStore, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
@@ -1032,39 +939,15 @@
     a.download = 'hf-check-backup-' + formatDate(new Date()) + '.json';
     a.click();
   }
-
-  function exportCSV() {
-    var keys = Object.keys(recordsStore).sort();
-    var header = ['日付','薬朝','薬昼','薬夕','体重kg','朝血圧上','朝血圧下','夕血圧上','夕血圧下','朝脈拍','夕脈拍','安静時息切れ','労作時息切れ','むくみ','食欲ない','だるい疲れる','メモ'];
-    var rows = [header.join(',')];
-    for (var i = 0; i < keys.length; i++) {
-      var d = keys[i];
-      var r = recordsStore[d];
-      rows.push([
-        d, r.medM?'○':'', r.medN?'○':'', r.medE?'○':'',
-        r.weight||'', r.bpMSys||'', r.bpMDia||'', r.bpESys||'', r.bpEDia||'',
-        r.pulseM||'', r.pulseE||'',
-        r.symRest?'レ':'', r.symMove?'レ':'', r.symEdema?'レ':'', r.symAppetite?'レ':'', r.symFatigue?'レ':'',
-        '"' + String(r.memo||'').replace(/"/g,'""') + '"'
-      ].join(','));
-    }
-    var bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
-    var blob = new Blob([bom, rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'koriyama-hf-list-' + formatDate(new Date()) + '.csv';
-    a.click();
-  }
-
   function importJSON(event) {
-    var file = event.target.files[0];
+    var file = event.target.files && event.target.files[0];
     if (!file) return;
     var reader = new FileReader();
     reader.onload = function(e) {
       try {
         var parsed = JSON.parse(e.target.result);
         if (typeof parsed === 'object' && parsed !== null) {
-          recordsStore = Object.assign(recordsStore, parsed);
+          mergeObj(recordsStore, parsed);
           persistRecords('引き継ぎデータを読み込みました');
           loadDateRecord(document.getElementById('rec-date').value);
         }
@@ -1073,21 +956,90 @@
     reader.readAsText(file);
     event.target.value = '';
   }
-
-  function clearAllData() {
-    if (confirm('端末に保存されているすべての記録を消去します。よろしいですか？')) {
-      recordsStore = {};
-      document.getElementById('embedded-records').textContent = '{}';
-      persistRecords('すべての記録を消去しました');
-      loadDateRecord(document.getElementById('rec-date').value);
-    }
+  function on(id, ev, fn) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener(ev, fn, false);
   }
-
+  function bindEvents() {
+    on('font-std', 'click', function() {
+      document.documentElement.style.setProperty('--base-font', '19px');
+      document.getElementById('font-std').className = 'active';
+      document.getElementById('font-xl').className = '';
+    });
+    on('font-xl', 'click', function() {
+      document.documentElement.style.setProperty('--base-font', '23px');
+      document.getElementById('font-std').className = '';
+      document.getElementById('font-xl').className = 'active';
+    });
+    on('tabbtn-input', 'click', function() { switchTab('input'); });
+    on('tabbtn-hospital', 'click', function() { switchTab('hospital'); });
+    on('tabbtn-guide', 'click', function() { switchTab('guide'); });
+    on('rec-date', 'change', function() {
+      var d = document.getElementById('rec-date').value;
+      if (!d) return;
+      weekEndDate = d;
+      loadDateRecord(d);
+    });
+    on('btn-prev-day', 'click', function() {
+      var cur = document.getElementById('rec-date').value || formatDate(new Date());
+      var next = addDays(cur, -1);
+      document.getElementById('rec-date').value = next;
+      weekEndDate = next;
+      loadDateRecord(next);
+    });
+    on('btn-next-day', 'click', function() {
+      var cur = document.getElementById('rec-date').value || formatDate(new Date());
+      var next = addDays(cur, 1);
+      document.getElementById('rec-date').value = next;
+      weekEndDate = next;
+      loadDateRecord(next);
+    });
+    on('btn-today', 'click', function() {
+      var t = formatDate(new Date());
+      document.getElementById('rec-date').value = t;
+      weekEndDate = t;
+      loadDateRecord(t);
+    });
+    var checkIds = ['med-m','med-n','med-e','sym-rest','sym-move','sym-edema','sym-appetite','sym-fatigue'];
+    for (var i = 0; i < checkIds.length; i += 1) {
+      on(checkIds[i], 'change', function(e) {
+        syncToggleStyle(e.target);
+        autoSave();
+      });
+    }
+    var numIds = ['weight','bp-m-sys','bp-m-dia','bp-e-sys','bp-e-dia','pulse-m','pulse-e'];
+    for (var k = 0; k < numIds.length; k += 1) {
+      on(numIds[k], 'input', autoSave);
+      on(numIds[k], 'blur', function(e) {
+        e.target.value = normalizeNum(e.target.value);
+        autoSave();
+      });
+    }
+    on('memo', 'input', autoSave);
+    on('btn-go-hospital', 'click', function() { autoSave(); switchTab('hospital'); });
+    on('btn-print', 'click', function() { window.print(); });
+    on('btn-csv', 'click', exportCSV);
+    on('btn-week-prev', 'click', function() { weekEndDate = addDays(weekEndDate, -7); renderWeekSheet(); renderCharts(); });
+    on('btn-week-now', 'click', function() { weekEndDate = formatDate(new Date()); renderWeekSheet(); renderCharts(); });
+    on('btn-week-next', 'click', function() { weekEndDate = addDays(weekEndDate, 7); renderWeekSheet(); renderCharts(); });
+    on('btn-export-json', 'click', exportJSON);
+    on('input-import-json', 'change', importJSON);
+    on('btn-clear-all', 'click', function() {
+      if (confirm('端末に保存されているすべての記録を消去します。よろしいですか？')) {
+        recordsStore = {};
+        persistRecords('すべての記録を消去しました');
+        loadDateRecord(document.getElementById('rec-date').value);
+      }
+    });
+  }
   initStorage();
+  bindEvents();
   var todayStr = formatDate(new Date());
   weekEndDate = todayStr;
   document.getElementById('rec-date').value = todayStr;
   loadDateRecord(todayStr);
+  window.__hfLoaded = true;
+})();
 </script>
 </body>
 </html>
