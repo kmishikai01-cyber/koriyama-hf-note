@@ -130,7 +130,7 @@
     background: #fff;
     border: 2px solid #cccccc;
     border-radius: 12px;
-    padding: 18px 16px;
+    padding: 18px 14px;
     margin-bottom: 16px;
   }
   .legend-bar {
@@ -148,13 +148,13 @@
   .bg-green { background: var(--green-bg); border-color: var(--green-border); }
   .field-box {
     border-radius: 12px;
-    padding: 16px 14px;
+    padding: 14px 12px;
     margin-bottom: 16px;
     border: 3px solid var(--border);
   }
   .field-title {
     font-weight: bold;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     margin-bottom: 10px;
     display: block;
   }
@@ -169,24 +169,25 @@
     margin-bottom: 10px;
   }
   .guide-note {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: bold;
     margin-top: 10px;
     padding-top: 8px;
     border-top: 2px dashed rgba(0,0,0,0.25);
   }
-  input[type="date"], input.num-input, input.full-input {
-    font-size: 1.2rem;
+  input[type="date"], input.num-input, input.bp-input, input.full-input {
+    font-size: 1.15rem;
     font-weight: bold;
-    padding: 10px 12px;
+    padding: 10px 8px;
     border: 2px solid #444;
     border-radius: 8px;
     background: #fff;
     min-height: 52px;
   }
   input[type="date"] { max-width: 220px; }
-  input.num-input { width: 125px; text-align: center; }
-  input.full-input { width: 100%; font-weight: normal; font-size: 1.05rem; }
+  input.num-input { width: 135px; max-width: 55%; text-align: center; }
+  input.full-input { width: 100%; font-weight: normal; font-size: 1.05rem; padding: 10px 12px; }
+
   .input-row {
     display: flex;
     align-items: center;
@@ -194,31 +195,64 @@
     flex-wrap: wrap;
     margin-bottom: 10px;
   }
-  .unit-label { font-size: 1.05rem; font-weight: bold; }
-  .check-group { display: flex; flex-wrap: wrap; gap: 12px; }
+  .unit-label { font-size: 1.05rem; font-weight: bold; white-space: nowrap; }
+
+  /* スマホでずれない血圧専用の横並びグリッド */
+  .bp-group {
+    margin-bottom: 12px;
+  }
+  .bp-group:last-of-type {
+    margin-bottom: 4px;
+  }
+  .bp-time-label {
+    font-weight: bold;
+    font-size: 1.02rem;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .bp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    max-width: 380px;
+  }
+  input.bp-input {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+  .bp-slash {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 0 2px;
+  }
+
+  .check-group { display: flex; flex-wrap: wrap; gap: 10px; }
   .toggle-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 110px;
-    min-height: 58px;
-    padding: 10px 18px;
+    min-width: 100px;
+    min-height: 56px;
+    padding: 10px 16px;
     border: 3px solid #444;
     border-radius: 10px;
     background: #fff;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: bold;
     cursor: pointer;
     user-select: none;
   }
-  .toggle-btn input { width: 24px; height: 24px; margin-right: 10px; }
+  .toggle-btn input { width: 24px; height: 24px; margin-right: 8px; flex-shrink: 0; }
   .toggle-btn.checked { background: #1b5e20; color: #fff; border-color: #0d3b12; }
-  .symptom-btn { width: 100%; justify-content: flex-start; }
+  .symptom-btn { width: 100%; justify-content: flex-start; text-align: left; }
   .symptom-btn.checked { background: #222222; color: #fff; border-color: #000; }
   .primary-btn {
     width: 100%;
     padding: 18px;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: bold;
     background: var(--primary);
     color: #fff;
@@ -230,7 +264,7 @@
   .print-hero-btn {
     width: 100%;
     padding: 18px;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: bold;
     background: #0d47a1;
     color: #fff;
@@ -242,7 +276,7 @@
   }
   .secondary-btn {
     padding: 10px 14px;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: bold;
     background: #fff;
     color: var(--primary);
@@ -353,7 +387,7 @@
   <div class="status-bar">
     <div class="status-warn">
       【原因特定】お使いのブラウザで「JavaScript（プログラム動作）」がブロック（無効）に設定されています。<br>
-      Chromeのアドレスバー（URL欄）左端のアイコン →「サイトの設定」→「JavaScript」を「許可」に変更して再読み込みしてください（職場PCで変更できない場合はネットワーク管理者の制限です）。
+      Chromeのアドレスバー（URL欄）左端のアイコン →「サイトの設定」→「JavaScript」を「許可」に変更して再読み込みしてください。
     </div>
   </div>
 </noscript>
@@ -423,18 +457,22 @@ setTimeout(function() {
       </div>
 
       <div class="field-box bg-green">
-        <span class="field-title">3. 血圧（上と下の数字を入れます）</span>
-        <div class="input-row">
-          <span class="unit-label">朝：</span>
-          <input type="text" class="num-input" id="bp-m-sys" inputmode="numeric" placeholder="上 118">
-          <span class="unit-label">／</span>
-          <input type="text" class="num-input" id="bp-m-dia" inputmode="numeric" placeholder="下 74">
+        <span class="field-title">3. 血圧（左に上の血圧、右に下の血圧）</span>
+        <div class="bp-group">
+          <span class="bp-time-label">朝の血圧（mmHg）：</span>
+          <div class="bp-grid">
+            <input type="text" class="bp-input" id="bp-m-sys" inputmode="numeric" placeholder="上 118" aria-label="朝の最高血圧">
+            <span class="bp-slash">／</span>
+            <input type="text" class="bp-input" id="bp-m-dia" inputmode="numeric" placeholder="下 74" aria-label="朝の最低血圧">
+          </div>
         </div>
-        <div class="input-row">
-          <span class="unit-label">夕：</span>
-          <input type="text" class="num-input" id="bp-e-sys" inputmode="numeric" placeholder="上 122">
-          <span class="unit-label">／</span>
-          <input type="text" class="num-input" id="bp-e-dia" inputmode="numeric" placeholder="下 68">
+        <div class="bp-group">
+          <span class="bp-time-label">夕の血圧（mmHg）：</span>
+          <div class="bp-grid">
+            <input type="text" class="bp-input" id="bp-e-sys" inputmode="numeric" placeholder="上 122" aria-label="夕の最高血圧">
+            <span class="bp-slash">／</span>
+            <input type="text" class="bp-input" id="bp-e-dia" inputmode="numeric" placeholder="下 68" aria-label="夕の最低血圧">
+          </div>
         </div>
       </div>
 
@@ -619,7 +657,7 @@ setTimeout(function() {
     return formatDate(dt);
   }
   function esc(str) {
-    var map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+    var map = {'&':'&','<':'<','>':'>','"':'"',"'":'''};
     return String(str || '').replace(/[&<>"']/g, function(s) { return map[s]; });
   }
   function normalizeNum(val) {
