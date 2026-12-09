@@ -1,9 +1,4 @@
 <!DOCTYPE html>
-<!--
-  こおりやま心不全セルフチェックノート（Webアプリ版）
-  System License / Copyright (c) 2026 医療DX・AXアドバイザー 有馬邦顕
-  Content Reference: 一般社団法人 郡山医師会「こおりやま心不全セルフチェックシート」
--->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -68,9 +63,75 @@
     color: #000;
     border-color: #000;
   }
-  .status-bar {
+
+  /* 利用者（記録帳）切り替えバー */
+  .user-bar-wrap {
     max-width: 920px;
     margin: 10px auto 0;
+    padding: 0 12px;
+  }
+  .user-card {
+    background: #ffffff;
+    border: 3px solid #1b5e20;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .user-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .slot-btn {
+    padding: 8px 4px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    background: #f5f5f5;
+    color: #333;
+    border: 2px solid #888;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 46px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .slot-btn.active {
+    background: #1b5e20;
+    color: #fff;
+    border-color: #0d3b12;
+  }
+  .slot-btn[data-slot="2"].active { background: #0d47a1; border-color: #002171; }
+  .slot-btn[data-slot="3"].active { background: #e65100; border-color: #bf360c; }
+  .slot-btn[data-slot="4"].active { background: #6a1b9a; border-color: #38006b; }
+  .slot-btn[data-slot="5"].active { background: #00695c; border-color: #003d33; }
+
+  .user-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .user-name-label {
+    font-weight: bold;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  input.user-name-input {
+    flex: 1;
+    min-width: 180px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    padding: 8px 12px;
+    border: 2px solid #444;
+    border-radius: 8px;
+    min-height: 48px;
+    background: #fffde7;
+  }
+
+  .status-bar {
+    max-width: 920px;
+    margin: 8px auto 0;
     padding: 0 12px;
   }
   .status-init {
@@ -80,16 +141,16 @@
     padding: 10px 14px;
     border-radius: 10px;
     font-weight: bold;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
   .status-ok {
     background: #ffffff;
     border: 2px solid #2e7d32;
     color: #1b5e20;
-    padding: 10px 14px;
+    padding: 8px 14px;
     border-radius: 10px;
     font-weight: bold;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -107,7 +168,7 @@
   }
   nav.tabs {
     max-width: 920px;
-    margin: 12px auto 0;
+    margin: 10px auto 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
@@ -122,13 +183,13 @@
     border-radius: 12px;
     color: var(--primary);
     cursor: pointer;
-    min-height: 62px;
+    min-height: 60px;
   }
   nav.tabs button.active {
     background: var(--primary);
     color: #fff;
   }
-  main { max-width: 920px; margin: 14px auto; padding: 0 12px; }
+  main { max-width: 920px; margin: 12px auto; padding: 0 12px; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
   .card {
@@ -199,10 +260,7 @@
     gap: 6px;
     max-width: 380px;
   }
-  .date-nav-grid button {
-    padding: 10px 4px;
-    font-size: 0.92rem;
-  }
+  .date-nav-grid button { padding: 10px 4px; font-size: 0.92rem; }
 
   .input-row {
     display: flex;
@@ -213,7 +271,6 @@
   }
   .unit-label { font-size: 1.05rem; font-weight: bold; white-space: nowrap; }
 
-  /* スマホでずれない血圧専用の横並びグリッド */
   .bp-group { margin-bottom: 12px; }
   .bp-group:last-of-type { margin-bottom: 4px; }
   .bp-time-label {
@@ -229,16 +286,8 @@
     gap: 4px;
     max-width: 360px;
   }
-  input.bp-input {
-    width: 100%;
-    min-width: 0;
-    text-align: center;
-  }
-  .bp-slash {
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-align: center;
-  }
+  input.bp-input { width: 100%; min-width: 0; text-align: center; }
+  .bp-slash { font-size: 1.2rem; font-weight: bold; text-align: center; }
 
   .check-group { display: flex; flex-wrap: wrap; gap: 10px; }
   .toggle-btn {
@@ -345,9 +394,10 @@
   @media (max-width: 640px) {
     nav.tabs { grid-template-columns: 1fr; }
     nav.tabs button { min-height: 52px; }
+    .user-slot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media print {
-    header, nav.tabs, .status-bar, .no-print, .disclaimer { display: none !important; }
+    header, nav.tabs, .user-bar-wrap, .status-bar, .no-print, .disclaimer { display: none !important; }
     body { background: #fff; padding: 0; font-size: 10.5pt; }
     main { max-width: 100%; margin: 0; padding: 0; }
     .card { border: none; padding: 0; margin: 0; }
@@ -366,7 +416,8 @@
     .print-patient-box {
       display: flex;
       justify-content: space-between;
-      font-size: 11pt;
+      font-size: 11.5pt;
+      font-weight: bold;
       border: 1.5px solid #000;
       padding: 6px 10px;
     }
@@ -401,6 +452,23 @@
     </div>
   </div>
 </noscript>
+
+<!-- 複数人切り替え＆お名前登録バー -->
+<div class="user-bar-wrap">
+  <div class="user-card" id="user-card-box">
+    <div class="user-slot-grid">
+      <button type="button" class="slot-btn active" id="slot-btn-1" data-slot="1">1人目</button>
+      <button type="button" class="slot-btn" id="slot-btn-2" data-slot="2">2人目</button>
+      <button type="button" class="slot-btn" id="slot-btn-3" data-slot="3">3人目</button>
+      <button type="button" class="slot-btn" id="slot-btn-4" data-slot="4">4人目</button>
+      <button type="button" class="slot-btn" id="slot-btn-5" data-slot="5">5人目</button>
+    </div>
+    <div class="user-name-row">
+      <label class="user-name-label" for="user-name-input" id="active-slot-label">お名前（1人目）：</label>
+      <input type="text" id="user-name-input" class="user-name-input" maxlength="20" placeholder="例：郡山 太郎（呼び名でも可）">
+    </div>
+  </div>
+</div>
 
 <div class="status-bar" id="status-container">
   <div class="status-init">起動しています…</div>
@@ -518,7 +586,7 @@ window.onerror = function(msg, url, line) {
       </div>
 
       <div class="field-box">
-        <label class="field-title" for="memo">8. 出来事・メモ（お名前は書かないでください）</label>
+        <label class="field-title" for="memo">8. 出来事・メモ</label>
         <input type="text" id="memo" class="full-input" maxlength="60" placeholder="例：散歩した、そうじ、町内会など">
       </div>
 
@@ -543,7 +611,7 @@ window.onerror = function(msg, url, line) {
           <span style="font-size:9.5pt;">一般社団法人 郡山医師会 地域連携パス準拠</span>
         </div>
         <div class="print-patient-box">
-          <span>お名前（手書き）：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span>
+          <span id="print-patient-name">お名前：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span>
           <span>診察券番号：＿＿＿＿＿＿＿＿＿＿</span>
         </div>
       </div>
@@ -617,29 +685,39 @@ window.onerror = function(msg, url, line) {
 
     <div class="card">
       <h2 style="margin-top:0; font-size:1.1rem;">機種変更時のデータ引き継ぎ・消去</h2>
-      <p style="font-size:0.92rem;">記録は外部サーバーには送られず、お使いの端末内にのみ保存されます。</p>
+      <p style="font-size:0.92rem;">お名前と記録は外部サーバーには一切送信されず、お使いの端末内にのみ保存されます。</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <button type="button" class="secondary-btn" id="btn-export-json">引き継ぎ用ファイルを保存</button>
+        <button type="button" class="secondary-btn" id="btn-export-json">現在表示中の人の引き継ぎファイル保存</button>
         <label class="secondary-btn" style="display:inline-flex; align-items:center;">
           引き継ぎファイルを読み込む
           <input type="file" id="input-import-json" accept=".json" style="display:none;">
         </label>
       </div>
-      <button type="button" class="danger-btn" id="btn-clear-all">端末内の記録をすべて消去する</button>
+      <button type="button" class="danger-btn" id="btn-clear-all">現在表示中の人の記録をすべて消去する</button>
     </div>
   </section>
 </main>
 
 <div class="disclaimer">
-  【ご利用上の注意】本ツールは「こおりやま心不全セルフチェックシート（一般社団法人 郡山医師会）」に基づく日々の自己記録を補助する電子ノートであり、診断・治療・医学的判定を行う医療機器ではありません。自動判定や警告は行いませんので、体調に変化がある場合は冊子の目安および主治医の指示に従い医療機関へご相談ください。お名前・診察券番号は印刷した用紙に手書きでご記入ください。
+  【ご利用上の注意】本ツールは「こおりやま心不全セルフチェックシート（一般社団法人 郡山医師会）」に基づく日々の自己記録を補助する電子ノートであり、診断・治療・医学的判定を行う医療機器ではありません。自動判定や警告は行いませんので、体調に変化がある場合は冊子の目安および主治医の指示に従い医療機関へご相談ください。<br><br>
+  <strong>System License & Developed by 医療DX・AXアドバイザー 有馬邦顕</strong>（出典：一般社団法人 郡山医師会 こおりやま心不全セルフチェックシート）
 </div>
 
 <script>
 (function() {
-  var STORAGE_KEY = 'koriyama_hf_records_v2';
+  var PROFILES_KEY = 'koriyama_hf_profiles_v1';
+  var ACTIVE_SLOT_KEY = 'koriyama_hf_active_slot_v1';
+  var SLOT_COLORS = { '1': '#1b5e20', '2': '#0d47a1', '3': '#e65100', '4': '#6a1b9a', '5': '#00695c' };
+
   var storageAvailable = false;
+  var currentSlot = '1';
+  var profilesMap = { '1': '', '2': '', '3': '', '4': '', '5': '' };
   var recordsStore = {};
   var weekEndDate = '';
+
+  function getSlotStorageKey(slot) {
+    return (slot === '1') ? 'koriyama_hf_records_v2' : ('koriyama_hf_records_slot_' + slot);
+  }
 
   function mergeObj(target, src) {
     if (!src || typeof src !== 'object') return target;
@@ -689,6 +767,20 @@ window.onerror = function(msg, url, line) {
     return out;
   }
 
+  function detectInitialSlot() {
+    var search = String(window.location.search || '');
+    for (var s = 1; s <= 5; s += 1) {
+      if (search.indexOf('note=' + s) !== -1) return String(s);
+    }
+    if (storageAvailable) {
+      try {
+        var savedSlot = localStorage.getItem(ACTIVE_SLOT_KEY);
+        if (savedSlot && SLOT_COLORS[savedSlot]) return savedSlot;
+      } catch (e) {}
+    }
+    return '1';
+  }
+
   function initStorage() {
     try {
       var t = '__hf_test__';
@@ -700,22 +792,90 @@ window.onerror = function(msg, url, line) {
     }
     if (storageAvailable) {
       try {
-        var oldRaw = localStorage.getItem('koriyama_hf_records_v1');
-        if (oldRaw) mergeObj(recordsStore, JSON.parse(oldRaw));
-        var raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) mergeObj(recordsStore, JSON.parse(raw));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsStore));
+        var pRaw = localStorage.getItem(PROFILES_KEY);
+        if (pRaw) mergeObj(profilesMap, JSON.parse(pRaw));
       } catch (e) {}
     }
+    currentSlot = detectInitialSlot();
+    loadSlotData(currentSlot);
+  }
+
+  function loadSlotData(slot) {
+    currentSlot = slot;
+    recordsStore = {};
+    if (storageAvailable) {
+      try {
+        localStorage.setItem(ACTIVE_SLOT_KEY, slot);
+        if (slot === '1') {
+          var oldRaw = localStorage.getItem('koriyama_hf_records_v1');
+          if (oldRaw) mergeObj(recordsStore, JSON.parse(oldRaw));
+        }
+        var raw = localStorage.getItem(getSlotStorageKey(slot));
+        if (raw) mergeObj(recordsStore, JSON.parse(raw));
+        localStorage.setItem(getSlotStorageKey(slot), JSON.stringify(recordsStore));
+      } catch (e) {}
+    }
+    refreshUserBarUI();
     renderStatusBar('');
+  }
+
+  function refreshUserBarUI() {
+    var color = SLOT_COLORS[currentSlot] || '#1b5e20';
+    var cardBox = document.getElementById('user-card-box');
+    if (cardBox) cardBox.style.borderColor = color;
+
+    for (var s = 1; s <= 5; s += 1) {
+      var key = String(s);
+      var btn = document.getElementById('slot-btn-' + key);
+      if (btn) {
+        var nm = String(profilesMap[key] || '').trim();
+        btn.textContent = nm ? nm : (key + '人目');
+        btn.className = (key === currentSlot) ? 'slot-btn active' : 'slot-btn';
+      }
+    }
+    var lbl = document.getElementById('active-slot-label');
+    if (lbl) lbl.textContent = 'お名前（' + currentSlot + '人目）：';
+
+    var inp = document.getElementById('user-name-input');
+    if (inp) inp.value = profilesMap[currentSlot] || '';
+
+    updatePrintPatientHeader();
+  }
+
+  function updatePrintPatientHeader() {
+    var printNameEl = document.getElementById('print-patient-name');
+    if (!printNameEl) return;
+    var nm = String(profilesMap[currentSlot] || '').trim();
+    if (nm) {
+      printNameEl.textContent = 'お名前：' + nm + ' 様';
+    } else {
+      printNameEl.textContent = 'お名前（手書き）：＿＿＿＿＿＿＿＿＿＿＿＿＿＿';
+    }
+  }
+
+  function saveProfileName() {
+    var inp = document.getElementById('user-name-input');
+    if (!inp) return;
+    profilesMap[currentSlot] = String(inp.value || '').trim();
+    if (storageAvailable) {
+      try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profilesMap)); } catch (e) {}
+    }
+    refreshUserBarUI();
+    renderStatusBar('お名前を保存しました');
+  }
+
+  function getActiveDisplayName() {
+    var nm = String(profilesMap[currentSlot] || '').trim();
+    return nm ? (nm + ' 様') : (currentSlot + '人目');
   }
 
   function renderStatusBar(msg) {
     var count = Object.keys(recordsStore).length;
     var box = document.getElementById('status-container');
     if (!box) return;
+    var who = esc(getActiveDisplayName());
     if (storageAvailable) {
-      var info = msg ? ('✓ ' + esc(msg)) : '● 自動保存が有効です（この端末に安全に記録されます）';
+      var info = msg ? ('✓ [' + who + '] ' + esc(msg)) : ('● [' + who + '] 自動保存中（端末内のみに安全保存）');
       box.innerHTML = '<div class="status-ok"><span>' + info + '</span><span>記録日数：<strong>' + count + '日分</strong></span></div>';
     } else {
       box.innerHTML = '<div class="status-warn">ブラウザの設定（シークレットモード等）により自動保存が制限されています。通常モードのChromeまたはSafariで開いてください。</div>';
@@ -724,7 +884,7 @@ window.onerror = function(msg, url, line) {
 
   function persistRecords(msg) {
     if (storageAvailable) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsStore)); } catch (e) { storageAvailable = false; }
+      try { localStorage.setItem(getSlotStorageKey(currentSlot), JSON.stringify(recordsStore)); } catch (e) { storageAvailable = false; }
     }
     renderStatusBar(msg);
   }
@@ -816,7 +976,7 @@ window.onerror = function(msg, url, line) {
       persistRecords(jpDate + ' の入力を消去しました');
     } else {
       recordsStore[dateStr] = rec;
-      persistRecords(jpDate + ' の記録を自動保存しました');
+      persistRecords(jpDate + ' の記録を保存しました');
     }
   }
 
@@ -829,6 +989,7 @@ window.onerror = function(msg, url, line) {
       if (btn) btn.className = (names[i] === name) ? 'active' : '';
     }
     if (name === 'hospital') {
+      updatePrintPatientHeader();
       renderWeekSheet();
       renderCharts();
     }
@@ -995,14 +1156,16 @@ window.onerror = function(msg, url, line) {
 
   function exportCSV() {
     var keys = Object.keys(recordsStore).sort();
-    var header = ['日付','薬朝','薬昼','薬夕','体重kg','朝血圧上','朝血圧下','夕血圧上','夕血圧下','朝脈拍','夕脈拍','安静時息切れ','労作時息切れ','むくみ','食欲ない','だるい疲れる','メモ'];
+    var nm = String(profilesMap[currentSlot] || '').trim() || (currentSlot + '人目');
+    var header = ['お名前','日付','薬朝','薬昼','薬夕','体重kg','朝血圧上','朝血圧下','夕血圧上','夕血圧下','朝脈拍','夕脈拍','安静時息切れ','労作時息切れ','むくみ','食欲ない','だるい疲れる','メモ'];
     var rows = [header.join(',')];
+    var safeName = '"' + nm.split('"').join('""') + '"';
     for (var i = 0; i < keys.length; i += 1) {
       var d = keys[i];
       var r = recordsStore[d];
       var safeMemo = '"' + String(r.memo || '').split('"').join('""') + '"';
       rows.push([
-        d, r.medM ? '○' : '', r.medN ? '○' : '', r.medE ? '○' : '',
+        safeName, d, r.medM ? '○' : '', r.medN ? '○' : '', r.medE ? '○' : '',
         r.weight || '', r.bpMSys || '', r.bpMDia || '', r.bpESys || '', r.bpEDia || '',
         r.pulseM || '', r.pulseE || '',
         r.symRest ? 'レ' : '', r.symMove ? 'レ' : '', r.symEdema ? 'レ' : '', r.symAppetite ? 'レ' : '', r.symFatigue ? 'レ' : '',
@@ -1012,12 +1175,17 @@ window.onerror = function(msg, url, line) {
     var bom = new Uint8Array([239, 187, 191]);
     var crlf = String.fromCharCode(13, 10);
     var blob = new Blob([bom, rows.join(crlf)], { type: 'text/csv;charset=utf-8' });
-    triggerDownload(blob, 'koriyama-hf-list-' + formatDate(new Date()) + '.csv');
+    triggerDownload(blob, 'koriyama-hf-' + nm + '-' + formatDate(new Date()) + '.csv');
   }
 
   function exportJSON() {
-    var blob = new Blob([JSON.stringify(recordsStore, null, 2)], { type: 'application/json' });
-    triggerDownload(blob, 'hf-check-backup-' + formatDate(new Date()) + '.json');
+    var payload = {
+      name: profilesMap[currentSlot] || '',
+      records: recordsStore
+    };
+    var nm = String(profilesMap[currentSlot] || '').trim() || ('slot' + currentSlot);
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    triggerDownload(blob, 'hf-backup-' + nm + '-' + formatDate(new Date()) + '.json');
   }
 
   function importJSON(event) {
@@ -1028,7 +1196,18 @@ window.onerror = function(msg, url, line) {
       try {
         var parsed = JSON.parse(e.target.result);
         if (typeof parsed === 'object' && parsed !== null) {
-          mergeObj(recordsStore, parsed);
+          if (parsed.records && typeof parsed.records === 'object') {
+            mergeObj(recordsStore, parsed.records);
+            if (parsed.name && !profilesMap[currentSlot]) {
+              profilesMap[currentSlot] = String(parsed.name).trim();
+              if (storageAvailable) {
+                try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profilesMap)); } catch (err2) {}
+              }
+              refreshUserBarUI();
+            }
+          } else {
+            mergeObj(recordsStore, parsed);
+          }
           persistRecords('引き継ぎデータを読み込みました');
           loadDateRecord(document.getElementById('rec-date').value);
         }
@@ -1044,6 +1223,24 @@ window.onerror = function(msg, url, line) {
   }
 
   function bindEvents() {
+    for (var s = 1; s <= 5; s += 1) {
+      (function(slotNum) {
+        on('slot-btn-' + slotNum, 'click', function() {
+          loadSlotData(slotNum);
+          var d = document.getElementById('rec-date').value || formatDate(new Date());
+          weekEndDate = d;
+          loadDateRecord(d);
+          var hospPanel = document.getElementById('tab-hospital');
+          if (hospPanel && hospPanel.className.indexOf('active') !== -1) {
+            renderWeekSheet();
+            renderCharts();
+          }
+        });
+      })(String(s));
+    }
+
+    on('user-name-input', 'input', saveProfileName);
+
     on('font-std', 'click', function() {
       document.documentElement.style.setProperty('--base-font', '19px');
       document.getElementById('font-std').className = 'active';
@@ -1108,7 +1305,8 @@ window.onerror = function(msg, url, line) {
     on('btn-export-json', 'click', exportJSON);
     on('input-import-json', 'change', importJSON);
     on('btn-clear-all', 'click', function() {
-      if (confirm('端末に保存されているすべての記録を消去します。よろしいですか？')) {
+      var who = getActiveDisplayName();
+      if (confirm(who + ' の記録データをすべて消去します。よろしいですか？')) {
         recordsStore = {};
         persistRecords('すべての記録を消去しました');
         loadDateRecord(document.getElementById('rec-date').value);
